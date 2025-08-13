@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="tg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-tg="Тамос - Неруи Тоза" data-ru="Контакты - Чистая Энергия" data-en="Contact - Clean Energy">Тамос -
+        Неруи Тоза</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* 1. Root Variables */
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --primary-light: #4caf50;
+            --accent: #8bc34a;
+            --accent-dark: #689f38;
+            --gold: #ffd700;
+            --light: #f5f5f6;
+            --text: #263238;
+            --text-light: #78909c;
+            --white: #ffffff;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* 2. Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* 3. Utility Classes */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .section-title .divider {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 16px 38px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            font-size: 1rem;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 4. Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            position: relative;
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .lang-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .lang-btn:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* 5. Hero Section */
+        .contact-hero {
+            height: 70vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://cdn.pixabay.com/photo/2018/05/23/10/40/smartphone-3423710_1280.png') center/cover;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        /* 6. Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--primary-dark);
+        }
+
+        .contact-details {
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-text h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .contact-text p,
+        .contact-text a {
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .contact-text a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--primary-dark);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Map Section */
+        .map-section {
+            height: 500px;
+            margin-top: 50px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .map-section iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-top: 100px;
+        }
+
+        .accordion {
+            margin-top: 50px;
+        }
+
+        .accordion-item {
+            background: var(--white);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 20px;
+            background: var(--primary-light);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background: var(--primary);
+        }
+
+        .accordion-header i {
+            transition: var(--transition);
+        }
+
+        .accordion-header.active i {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .accordion-content.show {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        /* 7. Footer */
+        footer {
+            background: linear-gradient(to right, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 100px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            color: var(--accent);
+        }
+
+        .footer-social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .footer-social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .footer-social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* 8. Responsive Design */
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 90px;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                padding: 30px;
+                background: var(--white);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .contact-hero {
+                height: 60vh;
+                min-height: 500px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .contact-hero {
+                height: 50vh;
+                min-height: 400px;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <div class="lang-btn active" data-lang="tg">ТҶ</div>
+        <div class="lang-btn" data-lang="ru">РУ</div>
+        <div class="lang-btn" data-lang="en">EN</div>
+    </div>
+
+    <!-- 1. Header Section -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="logo-text" data-tg="Неруи Тоза" data-ru="Чистая Энергия" data-en="Clean Energy">Неруи
+                        Тоза</div>
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="./nerusabz.tj.html" data-tg="Асосӣ" data-ru="Главная" data-en="Home">Асосӣ</a></li>
+                    <li><a href="about.html" data-tg="Дар бораи мо" data-ru="О нас" data-en="About">Дар бораи мо</a>
+                    </li>
+                    <li><a href="services.html" data-tg="Хизматҳо" data-ru="Услуги" data-en="Services">Хизматҳо</a></li>
+                    <li><a href="projects.html" data-tg="Лоиҳаҳо" data-ru="Проекты" data-en="Projects">Лоиҳаҳо</a></li>
+                    <li><a href="contact.html" class="active" data-tg="Тамос" data-ru="Контакты"
+                            data-en="Contact">Тамос</a></li>
+                </ul>
+
+                <div class="mobile-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-tg="Бо мо тамос гиред" data-ru="Свяжитесь с нами" data-en="Contact Us">Бо мо тамос гиред</h1>
+                <p data-tg="Мо ҳамеша барои ҷавоб додан ба саволҳо ва гирифтани пешниҳодҳои шумо омодаем"
+                    data-ru="Мы всегда готовы ответить на ваши вопросы и рассмотреть ваши предложения"
+                    data-en="We're always ready to answer your questions and receive your proposals">Мо ҳамеша барои
+                    ҷавоб додан ба саволҳо ва гирифтани пешниҳодҳои шумо омодаем</p>
+                <a href="#contact" class="btn" data-tg="Ба мо нависед" data-ru="Напишите нам" data-en="Write to Us">Ба
+                    мо нависед <i class="fas fa-arrow-down"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-tg="Тамос бо мо" data-ru="Свяжитесь с нами" data-en="Contact Us">Тамос бо мо</h2>
+                <div class="divider"></div>
+                <p data-tg="Мо шуморо мешунавем ва ба ҳар як саволи шумо ҷавоб медиҳем"
+                    data-ru="Мы вас слушаем и ответим на каждый ваш вопрос"
+                    data-en="We listen to you and will answer every question">Мо шуморо мешунавем ва ба ҳар як саволи
+                    шумо ҷавоб медиҳем</p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 data-tg="Маълумоти тамос" data-ru="Контактная информация" data-en="Contact Information">
+                        Маълумоти тамос</h3>
+
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4 data-tg="Суроғаи мо" data-ru="Наш адрес" data-en="Our Address">Суроғаи мо</h4>
+                                <p data-tg="Душанбе, кӯчаи Шерали Ҷӯраев 5" data-ru="Душанбе, ул. Шерали Джураева 5"
+                                    data-en="Dushanbe, Sheroli Juraev str. 5">Душанбе, кӯчаи Шерали Ҷӯраев 5</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4 data-tg="Телефон" data-ru="Телефон" data-en="Phone">Телефон</h4>
+                                <p><a href="tel:+992931234567">+992 93 123 4567</a></p>
+                                <p><a href="tel:+992371234567">+992 37 123 4567</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4 data-tg="Почтаи электронӣ" data-ru="Электронная почта" data-en="Email">Почтаи
+                                    электронӣ</h4>
+                                <p><a href="mailto:info@nerui-toza.tj">info@nerui-toza.tj</a></p>
+                                <p><a href="mailto:support@nerui-toza.tj">support@nerui-toza.tj</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-bottom: 15px;" data-tg="Мо дар ҷаҳони ҷамъиятӣ" data-ru="Мы в социальных сетях"
+                        data-en="Follow Us">Мо дар ҷаҳони ҷамъиятӣ</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3 data-tg="Пайём фиристед" data-ru="Отправьте сообщение" data-en="Send Message">Пайём фиристед
+                    </h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-tg="Ному насаб" data-ru="ФИО" data-en="Full Name">Ному насаб</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" data-tg="Почтаи электронӣ" data-ru="Электронная почта"
+                                data-en="Email">Почтаи электронӣ</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" data-tg="Рақами телефон" data-ru="Номер телефона"
+                                data-en="Phone Number">Рақами телефон</label>
+                            <input type="tel" id="phone" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject" data-tg="Мавзӯъ" data-ru="Тема" data-en="Subject">Мавзӯъ</label>
+                            <select id="subject" class="form-control" required>
+                                <option value="" selected disabled data-tg="Мавзӯъро интихоб кунед"
+                                    data-ru="Выберите тему" data-en="Select a subject">Мавзӯъро интихоб кунед</option>
+                                <option value="general" data-tg="Саволҳои умумӣ" data-ru="Общие вопросы"
+                                    data-en="General Questions">Саволҳои умумӣ</option>
+                                <option value="project" data-tg="Дар бораи лоиҳа" data-ru="О проекте"
+                                    data-en="About Project">Дар бораи лоиҳа</option>
+                                <option value="service" data-tg="Хизматрасонӣ" data-ru="Обслуживание" data-en="Service">
+                                    Хизматрасонӣ</option>
+                                <option value="partnership" data-tg="Ҳамкорӣ" data-ru="Сотрудничество"
+                                    data-en="Partnership">Ҳамкорӣ</option>
+                                <option value="other" data-tg="Дигар" data-ru="Другое" data-en="Other">Дигар</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" data-tg="Паём" data-ru="Сообщение" data-en="Message">Паём</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn" data-tg="Фиристодани паём" data-ru="Отправить сообщение"
+                            data-en="Send Message">Фиристодани паём <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="map-section">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2995.4905376720005!2d69.12345678901234!3d38.12345678901234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDA3JzI0LjQiTiA2OcKwMDcnMjQuNCJF!5e0!3m2!1sen!2s!4v1234567890123!5m2!1sen!2s"
+                    allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <div class="faq-section">
+                <div class="section-title">
+                    <h2 data-tg="Саволҳои зиёд такроршаванда" data-ru="Часто задаваемые вопросы"
+                        data-en="Frequently Asked Questions">Саволҳои зиёд такроршаванда</h2>
+                    <div class="divider"></div>
+                    <p data-tg="Саволҳое, ки аз ҷониби муштариёни мо зиёд пурсида мешаванд"
+                        data-ru="Вопросы, которые часто задают наши клиенты"
+                        data-en="Questions frequently asked by our clients">Саволҳое, ки аз ҷониби муштариёни мо зиёд
+                        пурсида мешаванд</p>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span data-tg="Ман бояд барои машварат чӣ гуна вақт гирам?"
+                                data-ru="Как мне записаться на консультацию?"
+                                data-en="How do I schedule a consultation?">Ман бояд барои машварат чӣ гуна вақт
+                                гирам?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p data-tg="Шумо метавонед бо мо бо рақамҳои телефони дар боло зикршуда тамос гиред ва барои вақти машварат аз моҳияти корҳо ва лоиҳаи шумо вобаста аст. Мо кӯшиш мекунем, ки дар ҳама вақтҳо ба шумо кӯмак расонем."
+                                data-ru="Вы можете связаться с нами по указанным выше телефонам, и время консультации зависит от характера работ и вашего проекта. Мы постараемся помочь вам в любое время."
+                                data-en="You can contact us at the phone numbers listed above, and consultation time depends on the nature of the work and your project. We'll try to help you at any time.">
+                                Шумо метавонед бо мо бо рақамҳои телефони дар боло зикршуда тамос гиред ва барои вақти
+                                машварат аз моҳияти корҳо ва лоиҳаи шумо вобаста аст. Мо кӯшиш мекунем, ки дар ҳама
+                                вақтҳо ба шумо кӯмак расонем.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span data-tg="Оё шумо хидматҳоро дар ҳама ноҳияҳо иҷро мекунед?"
+                                data-ru="Вы оказываете услуги во всех районах?"
+                                data-en="Do you provide services in all districts?">Оё шумо хидматҳоро дар ҳама ноҳияҳо
+                                иҷро мекунед?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p data-tg="Бале, мо дар ҳамаи ноҳияҳои Тоҷикистон хидматҳоро иҷро мекунем. Барои маълумоти муфассал бо дастгоҳи фурӯш ва машварати мо тамос гиред."
+                                data-ru="Да, мы работаем во всех районах Таджикистана. Для подробной информации свяжитесь с нашим отделом продаж и консультаций."
+                                data-en="Yes, we operate in all districts of Tajikistan. For detailed information, please contact our sales and consultation department.">
+                                Бале, мо дар ҳамаи ноҳияҳои Тоҷикистон хидматҳоро иҷро мекунем. Барои маълумоти муфассал
+                                бо дастгоҳи фурӯш ва машварати мо тамос гиред.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span data-tg="Давомнокии лоиҳаҳо чанд аст?" data-ru="Какова продолжительность проектов?"
+                                data-en="What is the duration of projects?">Давомнокии лоиҳаҳо чанд аст?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p data-tg="Давомнокии лоиҳаҳо аз навъи корҳо ва андозаи онҳо вобаста аст. Лоиҳаҳои хурд то як ҳафта, лоиҳаҳои миёна то як моҳ ва лоиҳаҳои калон то 6 моҳ ва зиёдатар давом мекунанд."
+                                data-ru="Продолжительность проектов зависит от типа работ и их объема. Небольшие проекты длятся до недели, средние - до месяца, а крупные - 6 месяцев и более."
+                                data-en="Project duration depends on the type of work and its scope. Small projects last up to a week, medium ones up to a month, and large ones 6 months or more.">
+                                Давомнокии лоиҳаҳо аз навъи корҳо ва андозаи онҳо вобаста аст. Лоиҳаҳои хурд то як
+                                ҳафта, лоиҳаҳои миёна то як моҳ ва лоиҳаҳои калон то 6 моҳ ва зиёдатар давом мекунанд.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span data-tg="Оё шумо корҳоро кафолат медиҳед?" data-ru="Даете ли вы гарантию на работы?"
+                                data-en="Do you provide warranty for your work?">Оё шумо корҳоро кафолат медиҳед?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p data-tg="Бале, мо барои ҳамаи корҳои иҷрошуда кафолат медиҳем. Давомнокии кафолат аз навъи корҳо вобаста аст ва дар шартномаи корӣ зикр мешавад."
+                                data-ru="Да, мы предоставляем гарантию на все выполненные работы. Срок гарантии зависит от типа работ и указывается в договоре."
+                                data-en="Yes, we provide warranty for all completed work. The warranty period depends on the type of work and is specified in the contract.">
+                                Бале, мо барои ҳамаи корҳои иҷрошуда кафолат медиҳем. Давомнокии кафолат аз навъи корҳо
+                                вобаста аст ва дар шартномаи корӣ зикр мешавад.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 data-tg="Дар бораи мо" data-ru="О нас" data-en="About Us">Дар бораи мо</h4>
+                    <p data-tg="&quot;Неруи Тоза&quot; - ташкилоти ғайридавлатӣ, ки ба рушди технологияҳои биогазӣ ва нерӯҳои тоза дар Тоҷикистон машғул аст. Мо барои офаридани ояндаи пойдор ва тоза кӯшиш мекунем."
+                        data-ru="&quot;Чистая Энергия&quot; - негосударственная организация, занимающаяся развитием биогазовых технологий и возобновляемых источников энергии в Таджикистане. Мы работаем над созданием устойчивого и чистого будущего."
+                        data-en="&quot;Clean Energy&quot; is a non-governmental organization engaged in developing biogas technologies and renewable energy in Tajikistan. We strive to create a sustainable and clean future.">
+                        "Неруи Тоза" - ташкилоти ғайридавлатӣ, ки ба рушди технологияҳои биогазӣ ва нерӯҳои тоза дар
+                        Тоҷикистон машғул аст.</p>
+                    <div class="footer-social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-tg="Пайвандҳо" data-ru="Ссылки" data-en="Links">Пайвандҳо</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> <span data-tg="Асосӣ"
+                                    data-ru="Главная" data-en="Home">Асосӣ</span></a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> <span data-tg="Дар бораи мо"
+                                    data-ru="О нас" data-en="About">Дар бораи мо</span></a></li>
+                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> <span data-tg="Хизматҳо"
+                                    data-ru="Услуги" data-en="Services">Хизматҳо</span></a></li>
+                        <li><a href="projects.html"><i class="fas fa-chevron-right"></i> <span data-tg="Лоиҳаҳо"
+                                    data-ru="Проекты" data-en="Projects">Лоиҳаҳо</span></a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> <span data-tg="Тамос"
+                                    data-ru="Контакты" data-en="Contact">Тамос</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-tg="Хидматҳо" data-ru="Услуги" data-en="Services">Хидматҳо</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-tg="Машварати техникӣ"
+                                    data-ru="Технические консультации" data-en="Technical Consultations">Машварати
+                                    техникӣ</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-tg="Насби системаҳо"
+                                    data-ru="Установка систем" data-en="System Installation">Насби системаҳо</span></a>
+                        </li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-tg="Таъминоти техникӣ"
+                                    data-ru="Техническое обеспечение" data-en="Technical Support">Таъминоти
+                                    техникӣ</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-tg="Омӯзиш ва таълим"
+                                    data-ru="Обучение и образование" data-en="Training & Education">Омӯзиш ва
+                                    таълим</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-tg="Тамос" data-ru="Контакты" data-en="Contact">Тамос</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-tg="Душанбе, кӯчаи Шерали Ҷӯраев 5"
+                                data-ru="Душанбе, ул. Шерали Джураева 5"
+                                data-en="Dushanbe, Sheroli Juraev str. 5">Душанбе, кӯчаи Шерали Ҷӯраев 5</span></li>
+                        <li><i class="fas fa-phone-alt"></i> +992 93 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@nerui-toza.tj</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p data-tg="© 2023 &quot;Неруи Тоза&quot;. Ҳама ҳуқуқҳо ҳифз шудаанд."
+                    data-ru="© 2023 &quot;Чистая Энергия&quot;. Все права защищены."
+                    data-en="© 2023 &quot;Clean Energy&quot;. All rights reserved.">© 2023 "Неруи Тоза". Ҳама ҳуқуқҳо
+                    ҳифз шудаанд.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 5. JavaScript -->
+    <script>
+        // Language Switching Functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const langButtons = document.querySelectorAll('.lang-btn');
+            const defaultLang = 'tg';
+            let currentLang = localStorage.getItem('selectedLang') || defaultLang;
+
+            // Set initial language
+            setLanguage(currentLang);
+
+            // Highlight current language button
+            langButtons.forEach(btn => {
+                if (btn.getAttribute('data-lang') === currentLang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Language button click event
+            langButtons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const selectedLang = this.getAttribute('data-lang');
+                    setLanguage(selectedLang);
+                    localStorage.setItem('selectedLang', selectedLang);
+
+                    // Update active button
+                    langButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            function setLanguage(lang) {
+                // Update all elements with data attributes
+                document.querySelectorAll('[data-tg], [data-ru], [data-en]').forEach(element => {
+                    const attr = `data-${lang}`;
+                    if (element.hasAttribute(attr)) {
+                        if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                            element.value = element.getAttribute(attr);
+                        } else {
+                            element.textContent = element.getAttribute(attr);
+                        }
+                    }
+                });
+
+                // Update HTML lang attribute
+                document.documentElement.lang = lang;
+            }
+        });
+
+        // Mobile Navigation Toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu if open
+                    if (navLinks.classList.contains('active')) {
+                        mobileToggle.classList.remove('active');
+                        navLinks.classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // Accordion Functionality
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const accordionItem = header.parentElement;
+                const accordionContent = header.nextElementSibling;
+
+                // Close all other items
+                document.querySelectorAll('.accordion-content').forEach(content => {
+                    if (content !== accordionContent) {
+                        content.classList.remove('show');
+                        content.previousElementSibling.classList.remove('active');
+                    }
+                });
+
+                // Toggle current item
+                header.classList.toggle('active');
+                accordionContent.classList.toggle('show');
+            });
+        });
+
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            // Get current language for alert message
+            const currentLang = localStorage.getItem('selectedLang') || 'tg';
+            let successMessage = '';
+
+            if (currentLang === 'tg') {
+                successMessage = `Паёми шумо бо муваффақият фиристода шуд!\n\nНом: ${name}\nПочта: ${email}\nТелефон: ${phone}\nМавзӯъ: ${subject}\nПаём: ${message}`;
+            } else if (currentLang === 'ru') {
+                successMessage = `Ваше сообщение успешно отправлено!\n\nИмя: ${name}\nEmail: ${email}\nТелефон: ${phone}\nТема: ${subject}\nСообщение: ${message}`;
+            } else {
+                successMessage = `Your message has been sent successfully!\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nSubject: ${subject}\nMessage: ${message}`;
+            }
+
+            alert(successMessage);
+
+            // Reset form
+            contactForm.reset();
+        });
+
+        // Animate Elements on Scroll
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.contact-item, .form-group, .accordion-item');
+
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        // Set initial state for animated elements
+        document.querySelectorAll('.contact-item, .form-group, .accordion-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s, transform 0.6s';
+        });
+
+        // Run animation on load and scroll
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инноватсияҳои Тоҷик - Ҳалли Инженерӣ ва Экологӣ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --primary-light: #4caf50;
+            --accent: #ffab00;
+            --accent-dark: #ff8f00;
+            --gold: #ffd700;
+            --light: #f5f5f6;
+            --text: #263238;
+            --text-light: #78909c;
+            --white: #ffffff;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .section-title .divider {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 16px 38px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            font-size: 1rem;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .lang-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .lang-btn:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 800px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80') center/cover;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-text {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.9;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2rem;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotateY(360deg);
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+
+        /* Tabs Section */
+        .tabs-section {
+            background: linear-gradient(to right, rgba(46, 125, 50, 0.05), rgba(76, 175, 80, 0.05));
+        }
+
+        .tabs {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: var(--light);
+            border-bottom: 1px solid #eee;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-dark);
+            background: white;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .tab-content p {
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .tab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tab-item {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .tab-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-item i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .tab-item h4 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-category {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* News Section */
+        .news-section {
+            background: linear-gradient(to right, rgba(255, 171, 0, 0.05), rgba(255, 143, 0, 0.05));
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .news-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .news-card:hover .news-image img {
+            transform: scale(1.1);
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-date {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .news-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .news-excerpt {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .news-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .news-link:hover {
+            color: var(--primary-dark);
+            gap: 12px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 100px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-about p {
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            color: var(--accent);
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-info i {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            
+            .tab-buttons {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                text-align: left;
+                border-bottom: 1px solid #eee;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 90px;
+                left: 0;
+                background: var(--white);
+                width: 100%;
+                flex-direction: column;
+                padding: 30px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <div class="lang-btn active" data-lang="tg">ТҶ</div>
+        <div class="lang-btn" data-lang="ru">РУ</div>
+        <div class="lang-btn" data-lang="en">EN</div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="logo-text" data-translate="Инноватсияҳои Тоҷик">Инноватсияҳои <span data-translate="Тоҷик">Тоҷик</span></div>
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="#" class="active" data-translate="Асосӣ">Асосӣ</a></li>
+                    <li><a href="#innovations" data-translate="Инноватсияҳо">Инноватсияҳо</a></li>
+                    <li><a href="#projects" data-translate="Лоиҳаҳо">Лоиҳаҳо</a></li>
+                    <li><a href="#news" data-translate="Ахбор">Ахбор</a></li>
+                    <li><a href="#contact" data-translate="Тамос">Тамос</a></li>
+                </ul>
+                
+                <div class="mobile-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-translate="Инноватсияҳои Инженерӣ ва Экологӣ барои Тоҷикистон">Инноватсияҳои Инженерӣ ва Экологӣ барои Тоҷикистон</h1>
+                <p data-translate="Таҳия ва татбиқи технологияҳои пешрафта барои рушди устувори кишвар">Таҳия ва татбиқи технологияҳои пешрафта барои рушди устувори кишвар</p>
+                
+                <div class="hero-buttons">
+                    <a href="#innovations" class="btn" data-translate="Оғози кор">Оғози кор</a>
+                    <a href="#projects" class="btn btn-outline" data-translate="Лоиҳаҳои Мо">Лоиҳаҳои Мо</a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">75+</div>
+                        <div class="stat-text" data-translate="Лоиҳаҳои иҷрошуда">Лоиҳаҳои иҷрошуда</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">30+</div>
+                        <div class="stat-text" data-translate="Патенти гирифта">Патенти гирифта</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-text" data-translate="Шарикони корӣ">Шарикони корӣ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="Соҳаҳои фаъолият">Соҳаҳои фаъолият</h2>
+                <div class="divider"></div>
+                <p data-translate="Мо дар ин соҳаҳо технологияҳои нав ва ҳалли инноватсионӣ пешниҳод мекунем">Мо дар ин соҳаҳо технологияҳои нав ва ҳалли инноватсионӣ пешниҳод мекунем</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 data-translate="Инноватсияҳои инженерӣ">Инноватсияҳои инженерӣ</h3>
+                    <p data-translate="Таҳияи технологияҳои нави истеҳсолӣ ва сохтмонӣ барои саноати Тоҷикистон">Таҳияи технологияҳои нави истеҳсолӣ ва сохтмонӣ барои саноати Тоҷикистон</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 data-translate="Экология ва ҳифзи муҳит">Экология ва ҳифзи муҳит</h3>
+                    <p data-translate="Ҳалли инноватсионӣ барои кам кардани оқибатҳои экологӣ ва ҳифзи табиат">Ҳалли инноватсионӣ барои кам кардани оқибатҳои экологӣ ва ҳифзи табиат</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 data-translate="Технологияҳои Smart">Технологияҳои Smart</h3>
+                    <p data-translate="Таҳияи системаҳои зеҳнӣ барои идоракунии шаҳрҳо ва хоҷагиҳо">Таҳияи системаҳои зеҳнӣ барои идоракунии шаҳрҳо ва хоҷагиҳо</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Innovations Section -->
+    <section class="section tabs-section" id="innovations">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="Инноватсияҳо ва Технологияҳо">Инноватсияҳо ва Технологияҳо</h2>
+                <div class="divider"></div>
+                <p data-translate="Ҳалли инноватсионӣ барои мушкилоти гуногуни иқтисодӣ ва иҷтимоӣ">Ҳалли инноватсионӣ барои мушкилоти гуногуни иқтисодӣ ва иҷтимоӣ</p>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="engineering" data-translate="Инноватсияҳои инженерӣ">Инноватсияҳои инженерӣ</button>
+                    <button class="tab-btn" data-tab="eco-projects" data-translate="Лоиҳаҳои экологӣ">Лоиҳаҳои экологӣ</button>
+                    <button class="tab-btn" data-tab="smart-tech" data-translate="Технологияҳои Smart">Технологияҳои Smart</button>
+                </div>
+                
+                <div class="tab-content active" id="engineering">
+                    <h3 data-translate="Инноватсияҳои соҳаи инженерӣ">Инноватсияҳои соҳаи инженерӣ</h3>
+                    <p data-translate="Мо технологияҳои нави инженерӣ барои рушди саноати мамлакат таҳия мекунем. Ин ҳалли инноватсионӣ барои соҳаҳои гуногуни иқтисодӣ аз қабили сохтмон, истеҳсолот, энергетика ва нақлиёт мебошад.">Мо технологияҳои нави инженерӣ барои рушди саноати мамлакат таҳия мекунем. Ин ҳалли инноватсионӣ барои соҳаҳои гуногуни иқтисодӣ аз қабили сохтмон, истеҳсолот, энергетика ва нақлиёт мебошад.</p>
+                    
+                    <div class="tab-grid">
+                        <div class="tab-item">
+                            <i class="fas fa-industry"></i>
+                            <h4 data-translate="Технологияҳои истеҳсолӣ">Технологияҳои истеҳсолӣ</h4>
+                            <p data-translate="Таҳияи усулҳои нави истеҳсолии маҳсулоти саноатӣ бо сарфаи камтари моддаҳои хом">Таҳияи усулҳои нави истеҳсолии маҳсулоти саноатӣ бо сарфаи камтари моддаҳои хом</p>
+                        </div>
+                        
+                        <div class="tab-item">
+                            <i class="fas fa-tools"></i>
+                            <h4 data-translate="Металлургияи пешрафта">Металлургияи пешрафта</h4>
+                            <p data-translate="Усулҳои нави коркарди филиззот бо самаранокии баланд ва ҳадди ақали талафот">Усулҳои нави коркарди филиззот бо самаранокии баланд ва ҳадди ақали талафот</p>
+                        </div>
+                        
+                        <div class="tab-item">
+                            <i class="fas fa-robot"></i>
+                            <h4 data-translate="Автоматизатсияи истеҳсолот">Автоматизатсияи истеҳсолот</h4>
+                            <p data-translate="Таҳияи системаҳои автоматикунонидашуда барои истеҳсоли маҳсулоти сифатӣ">Таҳияи системаҳои автоматикунонидашуда барои истеҳсоли маҳсулоти сифатӣ</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="eco-projects">
+                    <h3 data-translate="Лоиҳаҳои экологӣ ва ҳифзи муҳит">Лоиҳаҳои экологӣ ва ҳифзи муҳит</h3>
+                    <p data-translate="Мо бояд барои ояндаи пойдори Тоҷикистон кӯшиш кунем. Лоиҳаҳои мо дар соҳаи ҳифзи муҳит барои кам кардани оқибатҳои манфии экология ва нигоҳдории табиати зебои ватан пешбинӣ шудаанд.">Мо бояд барои ояндаи пойдори Тоҷикистон кӯшиш кунем. Лоиҳаҳои мо дар соҳаи ҳифзи муҳит барои кам кардани оқибатҳои манфии экология ва нигоҳдории табиати зебои ватан пешбинӣ шудаанд.</p>
+                    
+                    <div class="tab-grid">
+                        <div class="tab-item">
+                            <i class="fas fa-recycle"></i>
+                            <h4 data-translate="Бозгашти моддаҳо">Бозгашти моддаҳо</h4>
+                            <p data-translate="Таҳияи системаҳои бозгашти моддаҳои хом аз партовҳои саноатӣ">Таҳияи системаҳои бозгашти моддаҳои хом аз партовҳои саноатӣ</p>
+                        </div>
+                        
+                        <div class="tab-item">
+                            <i class="fas fa-water"></i>
+                            <h4 data-translate="Тозакунии об">Тозакунии об</h4>
+                            <p data-translate="Технологияҳои нав барои тоза кардани обҳои олудӣ ва бозгашти онҳо ба табиат">Технологияҳои нав барои тоза кардани обҳои олудӣ ва бозгашти онҳо ба табиат</p>
+                        </div>
+                        
+                        <div class="tab-item">
+                            <i class="fas fa-tree"></i>
+                            <h4 data-translate="Ҳифзи ҷангалҳо">Ҳифзи ҷангалҳо</h4>
+                            <p data-translate="Лоиҳаҳои ҷиддӣ барои ҳифзу афзоиши ҷангалҳо дар Тоҷикистон">Лоиҳаҳои ҷиддӣ барои ҳифзу афзоиши ҷангалҳо дар Тоҷикистон</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="smart-tech">
+                    <h3 data-translate="Технологияҳои Smart барои шаҳрҳо">Технологияҳои Smart барои шаҳрҳо</h3>
+                    <p data-translate="Дар асри рақамӣ, мо бояд шаҳрҳои худро ба шаҳрҳои 'зеҳнӣ' табдил диҳем. Технологияҳои Smart барои идоракунии ҳамаҷонибаи шаҳрҳо, кам кардани сарфҳо ва беҳтар кардани ҳаёти шаҳрвандон пешбинӣ шудаанд.">Дар асри рақамӣ, мо бояд шаҳрҳои худро ба шаҳрҳои 'зеҳнӣ' табдил диҳем. Технологияҳои Smart барои идоракунии ҳамаҷонибаи шаҳрҳо, кам кардани сарфҳо ва беҳтар кардани ҳаёти шаҳрвандон пешбинӣ шудаанд.</p>
+                    
+                    <div class="tab-grid">
+                        <div class="tab-item">
+                            <i class="fas fa-city"></i>
+                            <h4 data-translate="Шаҳрҳои зеҳнӣ">Шаҳрҳои зеҳнӣ</h4>
+                            <p data-translate="Таҳияи инфрасохтори Smart барои идоракунии ҳамаҷонибаи шаҳрҳо">Таҳияи инфрасохтори Smart барои идоракунии ҳамаҷонибаи шаҳрҳо</p>
+                        </div>
+                        
+                        <div class="tab-item">
+                            <i class="fas fa-traffic-light"></i>
+                            <h4 data-translate="Нақлиёти зеҳнӣ">Нақлиёти зеҳнӣ</h4>
+                            <p data-translate="Системаҳои автоматикунонидашуда барои идоракунии нақлиёт ва кам кардани ахботи роҳ">Системаҳои автоматикунонидашуда барои идоракунии нақлиёт ва кам кардани ахботи роҳ</p>
+                        </div>
+                        
+                        <div class="tab-item">
+                            <i class="fas fa-network-wired"></i>
+                            <h4 data-translate="Шабакаҳои алоқа">Шабакаҳои алоқа</h4>
+                            <p data-translate="Таҳияи шабакаҳои пайвастаи алоқа барои шаҳрҳои Тоҷикистон">Таҳияи шабакаҳои пайвастаи алоқа барои шаҳрҳои Тоҷикистон</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="Лоиҳаҳои Иҷрошуда">Лоиҳаҳои Иҷрошуда</h2>
+                <div class="divider"></div>
+                <p data-translate="Лоиҳаҳои амиқи илмӣ ва амалии мо дар саросари Тоҷикистон">Лоиҳаҳои амиқи илмӣ ва амалии мо дар саросари Тоҷикистон</p>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.iFP3ObKijRq_9OpwJWLnHgHaGD?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Project">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-category" data-translate="Ноҳияи Рӯдакӣ">Ноҳияи Рӯдакӣ</div>
+                        <h3 class="project-title" data-translate="Системаи тозакунии обҳои истеҳсолӣ">Системаи тозакунии обҳои истеҳсолӣ</h3>
+                        <p data-translate="Насби системаи тозакунии обҳои истеҳсолӣ дар корхонаҳои саноатии ноҳияи Рӯдакӣ">Насби системаи тозакунии обҳои истеҳсолӣ дар корхонаҳои саноатии ноҳияи Рӯдакӣ</p>
+                        <div class="project-meta">
+                            <div><i class="far fa-calendar"></i> 12.07.2023</div>
+                            <div><i class="fas fa-map-marker-alt"></i> <span data-translate="Ноҳияи Рӯдакӣ">Ноҳияи Рӯдакӣ</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.63mq8KG_ga47rp9okXWkpQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Project">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-category" data-translate="Шаҳри Душанбе">Шаҳри Душанбе</div>
+                        <h3 class="project-title" data-translate="Системаи Smart барои идоракунии нақлиёт">Системаи Smart барои идоракунии нақлиёт</h3>
+                        <p data-translate="Таҳия ва насби системаи зеҳнӣ барои идоракунии ҳаракати нақлиётӣ дар пойтахт">Таҳия ва насби системаи зеҳнӣ барои идоракунии ҳаракати нақлиётӣ дар пойтахт</p>
+                        <div class="project-meta">
+                            <div><i class="far fa-calendar"></i> 28.05.2023</div>
+                            <div><i class="fas fa-map-marker-alt"></i> <span data-translate="Душанбе">Душанбе</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.S6WCNk_Jyz4ro7iqsjxMGQHaEk?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Project">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-category" data-translate="Вилояти Суғд">Вилояти Суғд</div>
+                        <h3 class="project-title" data-translate="Автоматизатсияи истеҳсоли пахта">Автоматизатсияи истеҳсоли пахта</h3>
+                        <p data-translate="Таҳияи системаи автоматикунонидашуда барои истеҳсоли пахта дар вилояти Суғд">Таҳияи системаи автоматикунонидашуда барои истеҳсоли пахта дар вилояти Суғд</p>
+                        <div class="project-meta">
+                            <div><i class="far fa-calendar"></i> 15.04.2023</div>
+                            <div><i class="fas fa-map-marker-alt"></i> <span data-translate="Вилояти Суғд">Вилояти Суғд</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="section news-section" id="news">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="Ахбори Охирон">Ахбори Охирон</h2>
+                <div class="divider"></div>
+                <p data-translate="Навҳо ва маълумотҳо дар бораи инноватсияҳо ва лоиҳаҳои мо">Навҳо ва маълумотҳо дар бораи инноватсияҳо ва лоиҳаҳои мо</p>
+            </div>
+            
+            <div class="news-grid" id="news-container">
+                <!-- News will be loaded dynamically here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 data-translate="Дар бораи мо">Дар бораи мо</h4>
+                    <div class="footer-about">
+                        <p data-translate='"Инноватсияҳои Тоҷик" - маркази таҳқиқотии инноватсионӣ, ки ба таҳия ва татбиқи технологияҳои пешрафта дар Тоҷикистон машғул аст.'>"Инноватсияҳои Тоҷик" - маркази таҳқиқотии инноватсионӣ, ки ба таҳия ва татбиқи технологияҳои пешрафта дар Тоҷикистон машғул аст.</p>
+                        <p data-translate="Мо барои офаридани ояндаи пойдор ва инноватсионӣ кӯшиш мекунем.">Мо барои офаридани ояндаи пойдор ва инноватсионӣ кӯшиш мекунем.</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 data-translate="Пайвандҳо">Пайвандҳо</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="Дар бораи мо">Дар бораи мо</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="Хидматҳо">Хидматҳо</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="Лоиҳаҳо">Лоиҳаҳо</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="Маълумотнома">Маълумотнома</span></a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 data-translate="Хидматҳо">Хидматҳо</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="Инноватсияҳои инженерӣ">Инноватсияҳои инженерӣ</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="Лоиҳаҳои экологӣ">Лоиҳаҳои экологӣ</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="Технологияҳои Smart">Технологияҳои Smart</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="Машваратҳо">Машваратҳо</span></a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 data-translate="Тамос">Тамос</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span data-translate="734025, Душанбе, кӯчаи Шерали Ҷӯраев 5">734025, Душанбе, кӯчаи Шерали Ҷӯраев 5</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+992 93 123 4567</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@innovations.tj</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span data-translate="Душанбе-Ҷумъа: 8:00 - 18:00">Душанбе-Ҷумъа: 8:00 - 18:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-translate="© 2023 'Инноватсияҳои Тоҷик'. Ҳама ҳуқуқҳо ҳифз шудаанд.">© 2023 "Инноватсияҳои Тоҷик". Ҳама ҳуқуқҳо ҳифз шудаанд.</p>
+                <p data-translate="Таҳиягар: Маркази инноватсияҳои инженерӣ ва экологӣ">Таҳиягар: Маркази инноватсияҳои инженерӣ ва экологӣ</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language data for translation
+        const translations = {
+            tg: {
+                // Header
+                "Инноватсияҳои Тоҷик": "Инноватсияҳои Тоҷик",
+                "Тоҷик": "Тоҷик",
+                "Асосӣ": "Асосӣ",
+                "Инноватсияҳо": "Инноватсияҳо",
+                "Лоиҳаҳо": "Лоиҳаҳо",
+                "Ахбор": "Ахбор",
+                "Тамос": "Тамос",
+
+                // Hero
+                "Инноватсияҳои Инженерӣ ва Экологӣ барои Тоҷикистон": "Инноватсияҳои Инженерӣ ва Экологӣ барои Тоҷикистон",
+                "Таҳия ва татбиқи технологияҳои пешрафта барои рушди устувори кишвар": "Таҳия ва татбиқи технологияҳои пешрафта барои рушди устувори кишвар",
+                "Оғози кор": "Оғози кор",
+                "Лоиҳаҳои Мо": "Лоиҳаҳои Мо",
+                "Лоиҳаҳои иҷрошуда": "Лоиҳаҳои иҷрошуда",
+                "Патенти гирифта": "Патенти гирифта",
+                "Шарикони корӣ": "Шарикони корӣ",
+
+                // Features
+                "Соҳаҳои фаъолият": "Соҳаҳои фаъолият",
+                "Мо дар ин соҳаҳо технологияҳои нав ва ҳалли инноватсионӣ пешниҳод мекунем": "Мо дар ин соҳаҳо технологияҳои нав ва ҳалли инноватсионӣ пешниҳод мекунем",
+                "Инноватсияҳои инженерӣ": "Инноватсияҳои инженерӣ",
+                "Таҳияи технологияҳои нави истеҳсолӣ ва сохтмонӣ барои саноати Тоҷикистон": "Таҳияи технологияҳои нави истеҳсолӣ ва сохтмонӣ барои саноати Тоҷикистон",
+                "Экология ва ҳифзи муҳит": "Экология ва ҳифзи муҳит",
+                "Ҳалли инноватсионӣ барои кам кардани оқибатҳои экологӣ ва ҳифзи табиат": "Ҳалли инноватсионӣ барои кам кардани оқибатҳои экологӣ ва ҳифзи табиат",
+                "Технологияҳои Smart": "Технологияҳои Smart",
+                "Таҳияи системаҳои зеҳнӣ барои идоракунии шаҳрҳо ва хоҷагиҳо": "Таҳияи системаҳои зеҳнӣ барои идоракунии шаҳрҳо ва хоҷагиҳо",
+
+                // Innovations
+                "Инноватсияҳо ва Технологияҳо": "Инноватсияҳо ва Технологияҳо",
+                "Ҳалли инноватсионӣ барои мушкилоти гуногуни иқтисодӣ ва иҷтимоӣ": "Ҳалли инноватсионӣ барои мушкилоти гуногуни иқтисодӣ ва иҷтимоӣ",
+                "Инноватсияҳои соҳаи инженерӣ": "Инноватсияҳои соҳаи инженерӣ",
+                "Мо технологияҳои нави инженерӣ барои рушди саноати мамлакат таҳия мекунем. Ин ҳалли инноватсионӣ барои соҳаҳои гуногуни иқтисодӣ аз қабили сохтмон, истеҳсолот, энергетика ва нақлиёт мебошад.": "Мо технологияҳои нави инженерӣ барои рушди саноати мамлакат таҳия мекунем. Ин ҳалли инноватсионӣ барои соҳаҳои гуногуни иқтисодӣ аз қабили сохтмон, истеҳсолот, энергетика ва нақлиёт мебошад.",
+                "Технологияҳои истеҳсолӣ": "Технологияҳои истеҳсолӣ",
+                "Таҳияи усулҳои нави истеҳсолии маҳсулоти саноатӣ бо сарфаи камтари моддаҳои хом": "Таҳияи усулҳои нави истеҳсолии маҳсулоти саноатӣ бо сарфаи камтари моддаҳои хом",
+                "Металлургияи пешрафта": "Металлургияи пешрафта",
+                "Усулҳои нави коркарди филиззот бо самаранокии баланд ва ҳадди ақали талафот": "Усулҳои нави коркарди филиззот бо самаранокии баланд ва ҳадди ақали талафот",
+                "Автоматизатсияи истеҳсолот": "Автоматизатсияи истеҳсолот",
+                "Таҳияи системаҳои автоматикунонидашуда барои истеҳсоли маҳсулоти сифатӣ": "Таҳияи системаҳои автоматикунонидашуда барои истеҳсоли маҳсулоти сифатӣ",
+                "Лоиҳаҳои экологӣ": "Лоиҳаҳои экологӣ",
+                "Лоиҳаҳои экологӣ ва ҳифзи муҳит": "Лоиҳаҳои экологӣ ва ҳифзи муҳит",
+                "Мо бояд барои ояндаи пойдори Тоҷикистон кӯшиш кунем. Лоиҳаҳои мо дар соҳаи ҳифзи муҳит барои кам кардани оқибатҳои манфии экология ва нигоҳдории табиати зебои ватан пешбинӣ шудаанд.": "Мо бояд барои ояндаи пойдори Тоҷикистон кӯшиш кунем. Лоиҳаҳои мо дар соҳаи ҳифзи муҳит барои кам кардани оқибатҳои манфии экология ва нигоҳдории табиати зебои ватан пешбинӣ шудаанд.",
+                "Бозгашти моддаҳо": "Бозгашти моддаҳо",
+                "Таҳияи системаҳои бозгашти моддаҳои хом аз партовҳои саноатӣ": "Таҳияи системаҳои бозгашти моддаҳои хом аз партовҳои саноатӣ",
+                "Тозакунии об": "Тозакунии об",
+                "Технологияҳои нав барои тоза кардани обҳои олудӣ ва бозгашти онҳо ба табиат": "Технологияҳои нав барои тоза кардани обҳои олудӣ ва бозгашти онҳо ба табиат",
+                "Ҳифзи ҷангалҳо": "Ҳифзи ҷангалҳо",
+                "Лоиҳаҳои ҷиддӣ барои ҳифзу афзоиши ҷангалҳо дар Тоҷикистон": "Лоиҳаҳои ҷиддӣ барои ҳифзу афзоиши ҷангалҳо дар Тоҷикистон",
+                "Технологияҳои Smart": "Технологияҳои Smart",
+                "Технологияҳои Smart барои шаҳрҳо": "Технологияҳои Smart барои шаҳрҳо",
+                "Дар асри рақамӣ, мо бояд шаҳрҳои худро ба шаҳрҳои 'зеҳнӣ' табдил диҳем. Технологияҳои Smart барои идоракунии ҳамаҷонибаи шаҳрҳо, кам кардани сарфҳо ва беҳтар кардани ҳаёти шаҳрвандон пешбинӣ шудаанд.": "Дар асри рақамӣ, мо бояд шаҳрҳои худро ба шаҳрҳои 'зеҳнӣ' табдил диҳем. Технологияҳои Smart барои идоракунии ҳамаҷонибаи шаҳрҳо, кам кардани сарфҳо ва беҳтар кардани ҳаёти шаҳрвандон пешбинӣ шудаанд.",
+                "Шаҳрҳои зеҳнӣ": "Шаҳрҳои зеҳнӣ",
+                "Таҳияи инфрасохтори Smart барои идоракунии ҳамаҷонибаи шаҳрҳо": "Таҳияи инфрасохтори Smart барои идоракунии ҳамаҷонибаи шаҳрҳо",
+                "Нақлиёти зеҳнӣ": "Нақлиёти зеҳнӣ",
+                "Системаҳои автоматикунонидашуда барои идоракунии нақлиёт ва кам кардани ахботи роҳ": "Системаҳои автоматикунонидашуда барои идоракунии нақлиёт ва кам кардани ахботи роҳ",
+                "Шабакаҳои алоқа": "Шабакаҳои алоқа",
+                "Таҳияи шабакаҳои пайвастаи алоқа барои шаҳрҳои Тоҷикистон": "Таҳияи шабакаҳои пайвастаи алоқа барои шаҳрҳои Тоҷикистон",
+
+                // Projects
+                "Лоиҳаҳои Иҷрошуда": "Лоиҳаҳои Иҷрошуда",
+                "Лоиҳаҳои амиқи илмӣ ва амалии мо дар саросари Тоҷикистон": "Лоиҳаҳои амиқи илмӣ ва амалии мо дар саросари Тоҷикистон",
+                "Ноҳияи Рӯдакӣ": "Ноҳияи Рӯдакӣ",
+                "Системаи тозакунии обҳои истеҳсолӣ": "Системаи тозакунии обҳои истеҳсолӣ",
+                "Насби системаи тозакунии обҳои истеҳсолӣ дар корхонаҳои саноатии ноҳияи Рӯдакӣ": "Насби системаи тозакунии обҳои истеҳсолӣ дар корхонаҳои саноатии ноҳияи Рӯдакӣ",
+                "Шаҳри Душанбе": "Шаҳри Душанбе",
+                "Системаи Smart барои идоракунии нақлиёт": "Системаи Smart барои идоракунии нақлиёт",
+                "Таҳия ва насби системаи зеҳнӣ барои идоракунии ҳаракати нақлиётӣ дар пойтахт": "Таҳия ва насби системаи зеҳнӣ барои идоракунии ҳаракати нақлиётӣ дар пойтахт",
+                "Вилояти Суғд": "Вилояти Суғд",
+                "Автоматизатсияи истеҳсоли пахта": "Автоматизатсияи истеҳсоли пахта",
+                "Таҳияи системаи автоматикунонидашуда барои истеҳсоли пахта дар вилояти Суғд": "Таҳияи системаи автоматикунонидашуда барои истеҳсоли пахта дар вилояти Суғд",
+
+                // News
+                "Ахбори Охирон": "Ахбори Охирон",
+                "Навҳо ва маълумотҳо дар бораи инноватсияҳо ва лоиҳаҳои мо": "Навҳо ва маълумотҳо дар бораи инноватсияҳо ва лоиҳаҳои мо",
+                "Маълумоти бештар": "Маълумоти бештар",
+
+                // Footer
+                "Дар бораи мо": "Дар бораи мо",
+                "\"Инноватсияҳои Тоҷик\" - маркази таҳқиқотии инноватсионӣ, ки ба таҳия ва татбиқи технологияҳои пешрафта дар Тоҷикистон машғул аст.": "\"Инноватсияҳои Тоҷик\" - маркази таҳқиқотии инноватсионӣ, ки ба таҳия ва татбиқи технологияҳои пешрафта дар Тоҷикистон машғул аст.",
+                "Мо барои офаридани ояндаи пойдор ва инноватсионӣ кӯшиш мекунем.": "Мо барои офаридани ояндаи пойдор ва инноватсионӣ кӯшиш мекунем.",
+                "Пайвандҳо": "Пайвандҳо",
+                "Хидматҳо": "Хидматҳо",
+                "Тамос": "Тамос",
+                "734025, Душанбе, кӯчаи Шерали Ҷӯраев 5": "734025, Душанбе, кӯчаи Шерали Ҷӯраев 5",
+                "Душанбе-Ҷумъа: 8:00 - 18:00": "Душанбе-Ҷумъа: 8:00 - 18:00",
+                "© 2023 'Инноватсияҳои Тоҷик'. Ҳама ҳуқуқҳо ҳифз шудаанд.": "© 2023 'Инноватсияҳои Тоҷик'. Ҳама ҳуқуқҳо ҳифз шудаанд.",
+                "Таҳиягар: Маркази инноватсияҳои инженерӣ ва экологӣ": "Таҳиягар: Маркази инноватсияҳои инженерӣ ва экологӣ"
+            },
+            ru: {
+                // Header
+                "Инноватсияҳои Тоҷик": "Таджикские Инновации",
+                "Тоҷик": "Таджик",
+                "Асосӣ": "Главная",
+                "Инноватсияҳо": "Инновации",
+                "Лоиҳаҳо": "Проекты",
+                "Ахбор": "Новости",
+                "Тамос": "Контакты",
+
+                // Hero
+                "Инноватсияҳои Инженерӣ ва Экологӣ барои Тоҷикистон": "Инженерные и Экологические Инновации для Таджикистана",
+                "Таҳия ва татбиқи технологияҳои пешрафта барои рушди устувори кишвар": "Разработка и внедрение передовых технологий для устойчивого развития страны",
+                "Оғози кор": "Начать работу",
+                "Лоиҳаҳои Мо": "Наши Проекты",
+                "Лоиҳаҳои иҷрошуда": "Реализованные проекты",
+                "Патенти гирифта": "Полученные патенты",
+                "Шарикони корӣ": "Партнеры",
+
+                // Features
+                "Соҳаҳои фаъолият": "Сферы деятельности",
+                "Мо дар ин соҳаҳо технологияҳои нав ва ҳалли инноватсионӣ пешниҳод мекунем": "Мы предлагаем новые технологии и инновационные решения в этих сферах",
+                "Инноватсияҳои инженерӣ": "Инженерные инновации",
+                "Таҳияи технологияҳои нави истеҳсолӣ ва сохтмонӣ барои саноати Тоҷикистон": "Разработка новых производственных и строительных технологий для промышленности Таджикистана",
+                "Экология ва ҳифзи муҳит": "Экология и охрана окружающей среды",
+                "Ҳалли инноватсионӣ барои кам кардани оқибатҳои экологӣ ва ҳифзи табиат": "Инновационные решения для снижения экологического воздействия и защиты природы",
+                "Технологияҳои Smart": "Smart технологии",
+                "Таҳияи системаҳои зеҳнӣ барои идоракунии шаҳрҳо ва хоҷагиҳо": "Разработка интеллектуальных систем для управления городами и хозяйствами",
+
+                // Innovations
+                "Инноватсияҳо ва Технологияҳо": "Инновации и Технологии",
+                "Ҳалли инноватсионӣ барои мушкилоти гуногуни иқтисодӣ ва иҷтимоӣ": "Инновационные решения для различных экономических и социальных проблем",
+                "Инноватсияҳои соҳаи инженерӣ": "Инженерные инновации",
+                "Мо технологияҳои нави инженерӣ барои рушди саноати мамлакат таҳия мекунем. Ин ҳалли инноватсионӣ барои соҳаҳои гуногуни иқтисодӣ аз қабили сохтмон, истеҳсолот, энергетика ва нақлиёт мебошад.": "Мы разрабатываем новые инженерные технологии для развития промышленности страны. Это инновационные решения для различных отраслей экономики, включая строительство, производство, энергетику и транспорт.",
+                "Технологияҳои истеҳсолӣ": "Производственные технологии",
+                "Таҳияи усулҳои нави истеҳсолии маҳсулоти саноатӣ бо сарфаи камтари моддаҳои хом": "Разработка новых методов производства промышленной продукции с меньшим расходом сырья",
+                "Металлургияи пешрафта": "Передовая металлургия",
+                "Усулҳои нави коркарди филиззот бо самаранокии баланд ва ҳадди ақали талафот": "Новые методы обработки металлов с высокой эффективностью и минимальными потерями",
+                "Автоматизатсияи истеҳсолот": "Автоматизация производства",
+                "Таҳияи системаҳои автоматикунонидашуда барои истеҳсоли маҳсулоти сифатӣ": "Разработка автоматизированных систем для производства качественной продукции",
+                "Лоиҳаҳои экологӣ": "Экологические проекты",
+                "Лоиҳаҳои экологӣ ва ҳифзи муҳит": "Экологические проекты и охрана окружающей среды",
+                "Мо бояд барои ояндаи пойдори Тоҷикистон кӯшиш кунем. Лоиҳаҳои мо дар соҳаи ҳифзи муҳит барои кам кардани оқибатҳои манфии экология ва нигоҳдории табиати зебои ватан пешбинӣ шудаанд.": "Мы должны работать для устойчивого будущего Таджикистана. Наши проекты в области охраны окружающей среды направлены на снижение негативного экологического воздействия и сохранение прекрасной природы родины.",
+                "Бозгашти моддаҳо": "Рециклинг материалов",
+                "Таҳияи системаҳои бозгашти моддаҳои хом аз партовҳои саноатӣ": "Разработка систем переработки сырья из промышленных отходов",
+                "Тозакунии об": "Очистка воды",
+                "Технологияҳои нав барои тоза кардани обҳои олудӣ ва бозгашти онҳо ба табиат": "Новые технологии для очистки загрязненных вод и их возврата в природу",
+                "Ҳифзи ҷангалҳо": "Защита лесов",
+                "Лоиҳаҳои ҷиддӣ барои ҳифзу афзоиши ҷангалҳо дар Тоҷикистон": "Серьезные проекты по защите и увеличению лесов в Таджикистане",
+                "Технологияҳои Smart": "Smart технологии",
+                "Технологияҳои Smart барои шаҳрҳо": "Smart технологии для городов",
+                "Дар асри рақамӣ, мо бояд шаҳрҳои худро ба шаҳрҳои 'зеҳнӣ' табдил диҳем. Технологияҳои Smart барои идоракунии ҳамаҷонибаи шаҳрҳо, кам кардани сарфҳо ва беҳтар кардани ҳаёти шаҳрвандон пешбинӣ шудаанд.": "В цифровую эпоху мы должны превратить наши города в 'умные'. Smart технологии предназначены для комплексного управления городами, снижения расходов и улучшения жизни горожан.",
+                "Шаҳрҳои зеҳнӣ": "Умные города",
+                "Таҳияи инфрасохтори Smart барои идоракунии ҳамаҷонибаи шаҳрҳо": "Разработка Smart инфраструктуры для комплексного управления городами",
+                "Нақлиёти зеҳнӣ": "Умный транспорт",
+                "Системаҳои автоматикунонидашуда барои идоракунии нақлиёт ва кам кардани ахботи роҳ": "Автоматизированные системы для управления транспортом и снижения пробок",
+                "Шабакаҳои алоқа": "Сети связи",
+                "Таҳияи шабакаҳои пайвастаи алоқа барои шаҳрҳои Тоҷикистон": "Разработка интегрированных сетей связи для городов Таджикистана",
+
+                // Projects
+                "Лоиҳаҳои Иҷрошуда": "Реализованные Проекты",
+                "Лоиҳаҳои амиқи илмӣ ва амалии мо дар саросари Тоҷикистон": "Наши глубокие научные и практические проекты по всему Таджикистану",
+                "Ноҳияи Рӯдакӣ": "Рудакийский район",
+                "Системаи тозакунии обҳои истеҳсолӣ": "Система очистки промышленных вод",
+                "Насби системаи тозакунии обҳои истеҳсолӣ дар корхонаҳои саноатии ноҳияи Рӯдакӣ": "Установка системы очистки промышленных вод на предприятиях Рудакийского района",
+                "Шаҳри Душанбе": "Город Душанбе",
+                "Системаи Smart барои идоракунии нақлиёт": "Smart система управления транспортом",
+                "Таҳия ва насби системаи зеҳнӣ барои идоракунии ҳаракати нақлиётӣ дар пойтахт": "Разработка и установка интеллектуальной системы для управления транспортным движением в столице",
+                "Вилояти Суғд": "Согдийская область",
+                "Автоматизатсияи истеҳсоли пахта": "Автоматизация хлопкового производства",
+                "Таҳияи системаи автоматикунонидашуда барои истеҳсоли пахта дар вилояти Суғд": "Разработка автоматизированной системы для хлопкового производства в Согдийской области",
+
+                // News
+                "Ахбори Охирон": "Последние Новости",
+                "Навҳо ва маълумотҳо дар бораи инноватсияҳо ва лоиҳаҳои мо": "Новости и информация о наших инновациях и проектах",
+                "Маълумоти бештар": "Подробнее",
+
+                // Footer
+                "Дар бораи мо": "О нас",
+                "\"Инноватсияҳои Тоҷик\" - маркази таҳқиқотии инноватсионӣ, ки ба таҳия ва татбиқи технологияҳои пешрафта дар Тоҷикистон машғул аст.": "\"Таджикские Инновации\" - инновационный исследовательский центр, занимающийся разработкой и внедрением передовых технологий в Таджикистане.",
+                "Мо барои офаридани ояндаи пойдор ва инноватсионӣ кӯшиш мекунем.": "Мы стремимся создать устойчивое и инновационное будущее.",
+                "Пайвандҳо": "Ссылки",
+                "Хидматҳо": "Услуги",
+                "Тамос": "Контакты",
+                "734025, Душанбе, кӯчаи Шерали Ҷӯраев 5": "734025, Душанбе, ул. Шерали Джураева 5",
+                "Душанбе-Ҷумъа: 8:00 - 18:00": "Душанбе-Пятница: 8:00 - 18:00",
+                "© 2023 'Инноватсияҳои Тоҷик'. Ҳама ҳуқуқҳо ҳифз шудаанд.": "© 2023 'Таджикские Инновации'. Все права защищены.",
+                "Таҳиягар: Маркази инноватсияҳои инженерӣ ва экологӣ": "Разработчик: Центр инженерных и экологических инноваций"
+            },
+            en: {
+                // Header
+                "Инноватсияҳои Тоҷик": "Tajik Innovations",
+                "Тоҷик": "Tajik",
+                "Асосӣ": "Home",
+                "Инноватсияҳо": "Innovations",
+                "Лоиҳаҳо": "Projects",
+                "Ахбор": "News",
+                "Тамос": "Contact",
+
+                // Hero
+                "Инноватсияҳои Инженерӣ ва Экологӣ барои Тоҷикистон": "Engineering and Ecological Innovations for Tajikistan",
+                "Таҳия ва татбиқи технологияҳои пешрафта барои рушди устувори кишвар": "Development and implementation of advanced technologies for sustainable development of the country",
+                "Оғози кор": "Get Started",
+                "Лоиҳаҳои Мо": "Our Projects",
+                "Лоиҳаҳои иҷрошуда": "Completed projects",
+                "Патенти гирифта": "Patents received",
+                "Шарикони корӣ": "Partners",
+
+                // Features
+                "Соҳаҳои фаъолият": "Areas of Activity",
+                "Мо дар ин соҳаҳо технологияҳои нав ва ҳалли инноватсионӣ пешниҳод мекунем": "We offer new technologies and innovative solutions in these areas",
+                "Инноватсияҳои инженерӣ": "Engineering Innovations",
+                "Таҳияи технологияҳои нави истеҳсолӣ ва сохтмонӣ барои саноати Тоҷикистон": "Development of new production and construction technologies for Tajikistan's industry",
+                "Экология ва ҳифзи муҳит": "Ecology and Environmental Protection",
+                "Ҳалли инноватсионӣ барои кам кардани оқибатҳои экологӣ ва ҳифзи табиат": "Innovative solutions to reduce environmental impact and protect nature",
+                "Технологияҳои Smart": "Smart Technologies",
+                "Таҳияи системаҳои зеҳнӣ барои идоракунии шаҳрҳо ва хоҷагиҳо": "Development of intelligent systems for city and household management",
+
+                // Innovations
+                "Инноватсияҳо ва Технологияҳо": "Innovations and Technologies",
+                "Ҳалли инноватсионӣ барои мушкилоти гуногуни иқтисодӣ ва иҷтимоӣ": "Innovative solutions for various economic and social problems",
+                "Инноватсияҳои соҳаи инженерӣ": "Engineering Innovations",
+                "Мо технологияҳои нави инженерӣ барои рушди саноати мамлакат таҳия мекунем. Ин ҳалли инноватсионӣ барои соҳаҳои гуногуни иқтисодӣ аз қабили сохтмон, истеҳсолот, энергетика ва нақлиёт мебошад.": "We develop new engineering technologies for the development of the country's industry. These are innovative solutions for various economic sectors including construction, manufacturing, energy and transportation.",
+                "Технологияҳои истеҳсолӣ": "Production Technologies",
+                "Таҳияи усулҳои нави истеҳсолии маҳсулоти саноатӣ бо сарфаи камтари моддаҳои хом": "Development of new methods for industrial production with less raw material consumption",
+                "Металлургияи пешрафта": "Advanced Metallurgy",
+                "Усулҳои нави коркарди филиззот бо самаранокии баланд ва ҳадди ақали талафот": "New methods of metal processing with high efficiency and minimal losses",
+                "Автоматизатсияи истеҳсолот": "Production Automation",
+                "Таҳияи системаҳои автоматикунонидашуда барои истеҳсоли маҳсулоти сифатӣ": "Development of automated systems for quality product manufacturing",
+                "Лоиҳаҳои экологӣ": "Environmental Projects",
+                "Лоиҳаҳои экологӣ ва ҳифзи муҳит": "Environmental Projects and Protection",
+                "Мо бояд барои ояндаи пойдори Тоҷикистон кӯшиш кунем. Лоиҳаҳои мо дар соҳаи ҳифзи муҳит барои кам кардани оқибатҳои манфии экология ва нигоҳдории табиати зебои ватан пешбинӣ шудаанд.": "We must work for a sustainable future of Tajikistan. Our projects in environmental protection aim to reduce negative ecological impact and preserve the beautiful nature of our homeland.",
+                "Бозгашти моддаҳо": "Material Recycling",
+                "Таҳияи системаҳои бозгашти моддаҳои хом аз партовҳои саноатӣ": "Development of systems for recycling raw materials from industrial waste",
+                "Тозакунии об": "Water Purification",
+                "Технологияҳои нав барои тоза кардани обҳои олудӣ ва бозгашти онҳо ба табиат": "New technologies for purifying polluted water and returning it to nature",
+                "Ҳифзи ҷангалҳо": "Forest Protection",
+                "Лоиҳаҳои ҷиддӣ барои ҳифзу афзоиши ҷангалҳо дар Тоҷикистон": "Serious projects for protection and expansion of forests in Tajikistan",
+                "Технологияҳои Smart": "Smart Technologies",
+                "Технологияҳои Smart барои шаҳрҳо": "Smart Technologies for Cities",
+                "Дар асри рақамӣ, мо бояд шаҳрҳои худро ба шаҳрҳои 'зеҳнӣ' табдил диҳем. Технологияҳои Smart барои идоракунии ҳамаҷонибаи шаҳрҳо, кам кардани сарфҳо ва беҳтар кардани ҳаёти шаҳрвандон пешбинӣ шудаанд.": "In the digital age, we must transform our cities into 'smart' ones. Smart technologies are designed for comprehensive city management, reducing costs and improving citizens' lives.",
+                "Шаҳрҳои зеҳнӣ": "Smart Cities",
+                "Таҳияи инфрасохтори Smart барои идоракунии ҳамаҷонибаи шаҳрҳо": "Development of Smart infrastructure for comprehensive city management",
+                "Нақлиёти зеҳнӣ": "Smart Transport",
+                "Системаҳои автоматикунонидашуда барои идоракунии нақлиёт ва кам кардани ахботи роҳ": "Automated systems for transport management and traffic reduction",
+                "Шабакаҳои алоқа": "Communication Networks",
+                "Таҳияи шабакаҳои пайвастаи алоқа барои шаҳрҳои Тоҷикистон": "Development of integrated communication networks for Tajikistan's cities",
+
+                // Projects
+                "Лоиҳаҳои Иҷрошуда": "Completed Projects",
+                "Лоиҳаҳои амиқи илмӣ ва амалии мо дар саросари Тоҷикистон": "Our in-depth scientific and practical projects throughout Tajikistan",
+                "Ноҳияи Рӯдакӣ": "Rudaki District",
+                "Системаи тозакунии обҳои истеҳсолӣ": "Industrial Water Purification System",
+                "Насби системаи тозакунии обҳои истеҳсолӣ дар корхонаҳои саноатии ноҳияи Рӯдакӣ": "Installation of industrial water purification system at enterprises in Rudaki District",
+                "Шаҳри Душанбе": "Dushanbe City",
+                "Системаи Smart барои идоракунии нақлиёт": "Smart Transport Management System",
+                "Таҳия ва насби системаи зеҳнӣ барои идоракунии ҳаракати нақлиётӣ дар пойтахт": "Development and installation of intelligent system for traffic management in the capital",
+                "Вилояти Суғд": "Sughd Region",
+                "Автоматизатсияи истеҳсоли пахта": "Cotton Production Automation",
+                "Таҳияи системаи автоматикунонидашуда барои истеҳсоли пахта дар вилояти Суғд": "Development of automated system for cotton production in Sughd Region",
+
+                // News
+                "Ахбори Охирон": "Latest News",
+                "Навҳо ва маълумотҳо дар бораи инноватсияҳо ва лоиҳаҳои мо": "News and information about our innovations and projects",
+                "Маълумоти бештар": "Read More",
+
+                // Footer
+                "Дар бораи мо": "About Us",
+                "\"Инноватсияҳои Тоҷик\" - маркази таҳқиқотии инноватсионӣ, ки ба таҳия ва татбиқи технологияҳои пешрафта дар Тоҷикистон машғул аст.": "\"Tajik Innovations\" is an innovative research center engaged in developing and implementing advanced technologies in Tajikistan.",
+                "Мо барои офаридани ояндаи пойдор ва инноватсионӣ кӯшиш мекунем.": "We strive to create a sustainable and innovative future.",
+                "Пайвандҳо": "Links",
+                "Хидматҳо": "Services",
+                "Тамос": "Contact",
+                "734025, Душанбе, кӯчаи Шерали Ҷӯраев 5": "734025, Dushanbe, Sherali Juraev str. 5",
+                "Душанбе-Ҷумъа: 8:00 - 18:00": "Dushanbe-Friday: 8:00 AM - 6:00 PM",
+                "© 2023 'Инноватсияҳои Тоҷик'. Ҳама ҳуқуқҳо ҳифз шудаанд.": "© 2023 'Tajik Innovations'. All rights reserved.",
+                "Таҳиягар: Маркази инноватсияҳои инженерӣ ва экологӣ": "Developer: Center for Engineering and Ecological Innovations"
+            }
+        };
+
+        // News Data - Multilingual
+        const newsData = [
+            {
+                title_tg: "Семинари байналмилалӣ оид ба инноватсияҳо",
+                title_ru: "Международный семинар по инновациям",
+                title_en: "International seminar on innovations",
+                excerpt_tg: "Дар шаҳри Душанбе семинари байналмилалӣ оид таҳияи технологияҳои инноватсионӣ баргузор шуд.",
+                excerpt_ru: "В городе Душанбе прошел международный семинар по разработке инновационных технологий.",
+                excerpt_en: "An international seminar on innovative technology development was held in Dushanbe.",
+                date_tg: "15 октябр 2023",
+                date_ru: "15 октября 2023",
+                date_en: "15 October 2023",
+                image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                title_tg: "Лоиҳаи нави экологӣ дар водии Ҳисор",
+                title_ru: "Новый экологический проект в Гиссарской долине",
+                title_en: "New ecological project in Hissar Valley",
+                excerpt_tg: "Оғози корҳои лоиҳаи нави экологӣ барои ҳифзи захираҳои обӣ дар водии Ҳисор.",
+                excerpt_ru: "Начало работ по новому экологическому проекту по защите водных ресурсов в Гиссарской долине.",
+                excerpt_en: "Start of work on a new ecological project to protect water resources in Hissar Valley.",
+                date_tg: "5 октябр 2023",
+                date_ru: "5 октября 2023",
+                date_en: "5 October 2023",
+                image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                title_tg: "Нашрияи нав оид ба технологияҳои Smart",
+                title_ru: "Новое издание о Smart технологиях",
+                title_en: "New publication on Smart technologies",
+                excerpt_tg: "Нашрияи нави мо 'Шаҳрҳои зеҳнӣ - ояндаи Тоҷикистон' ба забони тоҷикӣ ба табъ расид.",
+                excerpt_ru: "Вышло наше новое издание 'Умные города - будущее Таджикистана' на таджикском языке.",
+                excerpt_en: "Our new publication 'Smart Cities - Future of Tajikistan' in Tajik language has been published.",
+                date_tg: "28 сентябр 2023",
+                date_ru: "28 сентября 2023",
+                date_en: "28 September 2023",
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        // Load News Function
+        function loadNews(lang) {
+            const newsContainer = document.getElementById('news-container');
+            newsContainer.innerHTML = '';
+
+            newsData.forEach(news => {
+                const newsCard = document.createElement('div');
+                newsCard.className = 'news-card';
+                newsCard.innerHTML = `
+                    <div class="news-image">
+                        <img src="${news.image}" alt="${news[`title_${lang}`]}">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">
+                            <i class="far fa-calendar"></i> ${news[`date_${lang}`]}
+                        </div>
+                        <h3 class="news-title">${news[`title_${lang}`]}</h3>
+                        <p class="news-excerpt">${news[`excerpt_${lang}`]}</p>
+                        <a href="#" class="news-link">
+                            ${translations[lang]["Маълумоти бештар"]} <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                `;
+                newsContainer.appendChild(newsCard);
+            });
+        }
+
+        // Language Switching Function
+        function switchLanguage(lang) {
+            // Update all translatable elements
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.hasAttribute('data-translate')) {
+                    const key = btn.getAttribute('data-translate');
+                    if (translations[lang] && translations[lang][key]) {
+                        btn.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            // Update active language button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Update news
+            loadNews(lang);
+
+            // Store selected language
+            localStorage.setItem('selectedLanguage', lang);
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Navigation
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (mobileToggle && navLinks) {
+                mobileToggle.addEventListener('click', () => {
+                    mobileToggle.classList.toggle('active');
+                    navLinks.classList.toggle('active');
+                });
+            }
+            
+            // Header scroll effect
+            const header = document.getElementById('header');
+            
+            if (header) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 100) {
+                        header.classList.add('scrolled');
+                    } else {
+                        header.classList.remove('scrolled');
+                    }
+                });
+            }
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (mobileToggle && navLinks) {
+                            mobileToggle.classList.remove('active');
+                            navLinks.classList.remove('active');
+                        }
+                    }
+                });
+            });
+            
+            // Tab functionality
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabId = btn.getAttribute('data-tab');
+                    
+                    // Remove active class from all buttons and contents
+                    tabBtns.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding content
+                    btn.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            // Add data-translate attributes to all elements that need translation
+            document.querySelectorAll('h1, h2, h3, h4, h5, p, span, a:not([href]), button, select option').forEach(el => {
+                if (el.textContent.trim() !== '' && !el.hasAttribute('data-translate')) {
+                    el.setAttribute('data-translate', el.textContent.trim());
+                }
+            });
+
+            // Check for saved language or use Tajik as default
+            const savedLang = localStorage.getItem('selectedLanguage') || 'tg';
+            switchLanguage(savedLang);
+
+            // Add click event to language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    switchLanguage(this.dataset.lang);
+                });
+            });
+
+            // Animation effects
+            const animatedElements = document.querySelectorAll('.feature-card, .project-card, .news-card, .tab-item');
+            
+            animatedElements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'opacity 0.8s, transform 0.8s';
+                
+                setTimeout(() => {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, 200 + (index * 100));
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="tg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Неруи Тоза - Экологическая организация | Nerui Toza - Ecological Organization</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --primary-light: #4caf50;
+            --accent: #8bc34a;
+            --accent-dark: #689f38;
+            --light: #f5f5f6;
+            --text: #263238;
+            --text-light: #78909c;
+            --white: #ffffff;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .section-title .divider {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 16px 38px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            font-size: 1rem;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .lang-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .lang-btn:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 800px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(rgba(37, 36, 36, 0.7), rgba(28, 27, 27, 0.7)), url('https://images.unsplash.com/photo-1487611459768-bd414656ea10?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80') center/cover;
+            color: white;
+            overflow: hidden;
+
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            /* ё block */
+            gap: 1rem;
+            /* фазо байни тугмаҳо */
+
+
+            margin-top: 30px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-text {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.9;
+        }
+
+        /* Features Section */
+
+        .features {
+            background-color: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2rem;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotateY(360deg);
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #8bc34a;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -13px;
+            background-color: white;
+            border: 4px solid #2e7d32;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid #f1f1f1;
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent white;
+        }
+
+        .right::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid #f1f1f1;
+            border-width: 10px 10px 10px 0;
+            border-color: transparent white transparent transparent;
+        }
+
+        .right::after {
+            left: -12px;
+        }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-container::before {
+                left: 60px;
+                border: medium solid white;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent white transparent transparent;
+            }
+
+            .left::after,
+            .right::after {
+                left: 18px;
+            }
+
+            .right {
+                left: 0%;
+            }
+        }
+
+        .feature-button-container {
+            margin-top: auto;
+            padding-top: 15px;
+            text-align: center;
+        }
+
+        .feature-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-category {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 0 0 100px;
+        }
+
+        .map-container {
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        #projectMap {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 100px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-about p {
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            color: var(--accent);
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-info i {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+
+            .hero {
+                margin-top: 120px;
+            }
+
+            .map-container {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 90px;
+                left: 0;
+                background: var(--white);
+                width: 100%;
+                flex-direction: column;
+                padding: 30px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .hero {
+                margin-top: 100px;
+                min-height: 700px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                margin-top: 80px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+                margin-top: 80px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animation Enhancements */
+        .feature-card,
+        .project-card,
+        .timeline-container {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .feature-card.animate,
+        .project-card.animate,
+        .timeline-container.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        @media (max-width: 512px) {
+            .nav-links {
+                width: 50%;
+                left: auto;
+                 height: auto;
+                border-radius: 5px 0px 0px 25px;
+                position: fixed;
+                top: 0;
+                right: 0;
+                background-color: white;
+                padding: 20px;
+                box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+                z-index: 1100;
+                overflow-y: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <div class="lang-btn active" data-lang="tg">ТҶ</div>
+        <div class="lang-btn" data-lang="ru">РУ</div>
+        <div class="lang-btn" data-lang="en">EN</div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="logo-text" data-translate="Неруи Тоза">Неруи Тоза</div>
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="#home" class="active" data-translate="Асосӣ">Асосӣ</a></li>
+                    <li><a href="#features" data-translate="Фаолиятҳо">Фаолиятҳо</a></li>
+                    <li><a href="#timeline" data-translate="Рушд">Рушд</a></li>
+                    <li><a href="#projects" data-translate="Лоиҳаҳо">Лоиҳаҳо</a></li>
+                    <li><a href="#map" data-translate="Карта">Карта</a></li>
+                    <li><a href="./contact.html" data-translate="Тамос">Тамос</a></li>
+                </ul>
+
+                <div class="mobile-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-translate="Неруи тоза барои ояндаи пойдор">Неруи тоза барои ояндаи пойдор</h1>
+
+                <p
+                    data-translate="Мо барои таҳия ва татбиқи ҳалли нерӯи тоза дар Тоҷикистон кор мекунем. Ҳамроҳи мо шавед, то ки шароити зистро беҳтар созем.">
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn" data-translate="Лоиҳаҳои мо">Лоиҳаҳои мо</a>
+                    <a href="#timeline" class="btn btn-outline" data-translate="Ҷадвали Рушд">Ҷадвали Рушд</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-text" data-translate="Лоиҳаҳои иҷрошуда">Лоиҳаҳои иҷрошуда</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">45 MW</div>
+                        <div class="stat-text" data-translate="Иқтидори умумии нерӯ">Иқтидори умумии нерӯ</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5000+</div>
+                        <div class="stat-text" data-translate="Оилаҳои манфиатбар">Оилаҳои манфиатбар</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="Самтҳои фаъолияти мо">Самтҳои фаъолияти мо</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card animate">
+                    <div class="feature-icon">
+                        <i class="fas fa-solar-panel"></i>
+                    </div>
+                    <h3 data-translate="Сохтмони системаҳои фотоэлектрикӣ">Сохтмони системаҳои фотоэлектрикӣ</h3>
+                    <p
+                        data-translate="Таҳия ва насби системаҳои нерӯи офтобӣ барои манзилҳо, корхонаҳо ва муассисаҳои давлатӣ">
+                    </p>
+                    <div class="feature-button-container">
+                        <a href="./oftob.html" class="btn btn-outline" data-translate="Маълумоти бештар">Маълумоти
+                            бештар </a>
+                    </div>
+                </div>
+
+                <div class="feature-card animate delay-1">
+                    <div class="feature-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3 data-translate="Истифодаи нерӯ аз биогаз">Истифодаи нерӯ аз биогаз</h3>
+                    <p
+                        data-translate="Таҳқиқот ва татбиқи технологияҳои нави истифодаи биогаз дар шароити кӯҳистони Тоҷикистон">
+                    </p>
+                    <div class="feature-button-container">
+                        <a href="./biogaz.html" class="btn btn-outline" data-translate="Маълумоти бештар">Маълумоти
+                            бештар</a>
+                    </div>
+                </div>
+
+                <div class="feature-card animate delay-2">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 data-translate="Машварати самаранокӣ">Машварати самаранокӣ</h3>
+                    <p
+                        data-translate="Пешниҳоди ҳалли самарабахш барои коҳиш додани истифодаи нерӯ дар корхонаҳо ва манзилҳо">
+                    </p>
+                    <div class="feature-button-container">
+                        <a href="./seminar.html" class="btn btn-outline" data-translate="Маълумоти бештар">Маълумоти
+                            бештар</a>
+                    </div>
+                </div>
+
+                <div class="feature-card animate delay-3">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 data-translate="Дастаи Барномасозон">Дастаи Барномасозон</h3>
+                    <p
+                        data-translate="Мо ҳалли инноватсионии диҷиталиро барои мушкилоти мураккаби иқтисодӣ ва иҷтимоӣ пешниҳод мекунем">
+
+                    </p>
+                    <div class="feature-button-container">
+                        <a href="./programming.html" class="btn btn-outline" data-translate="Маълумоти бештар">Маълумоти
+                            бештар</a>
+                    </div>
+                </div>
+
+                <div class="feature-card animate delay-1">
+                    <div class="feature-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h3 data-translate="Инноватсияҳои Экологӣ">Инноватсияҳои Экологӣ</h3>
+                    <p data-translate="Таҳия ва татбиқи технологияҳои пешрафта барои рушди устувори кишвар"></p>
+                    <div class="feature-button-container">
+                        <a href="./inovatsia.html" class="btn btn-outline" data-translate="Маълумоти бештар">Маълумоти
+                            бештар</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="section" id="timeline">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="Рушди мо сол ба сол">Рушди мо сол ба сол</h2>
+                <div class="divider"></div>
+                <p data-translate="Таҳаввулот ва рушди мо аз соли 2021 то ҳол"></p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-container left animate">
+                    <div class="timeline-content">
+                        <h3 data-translate="2021 - Соли асосгузорӣ">2021 - Соли асосгузорӣ</h3>
+                        <p data-translate="Таъсиси ташкилот ва иҷрои аввалин лоиҳаҳо дар ноҳияҳои ҷумҳурӣ"></p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="bg-accent text-white text-xs px-3 py-1 rounded-full" data-translate="5 лоиҳа">5
+                                лоиҳа</span>
+                            <span class="bg-primary text-white text-xs px-3 py-1 rounded-full">10 MW</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-container right animate delay-1">
+                    <div class="timeline-content">
+                        <h3 data-translate="2022 - Рушди минтақавӣ">2022 - Рушди минтақавӣ</h3>
+                        <p data-translate="Васеъ кардани фаъолият ба вилоятҳои Суғд ва Хатлон"></p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="bg-accent text-white text-xs px-3 py-1 rounded-full" data-translate="8 лоиҳа">8
+                                лоиҳа</span>
+                            <span class="bg-primary text-white text-xs px-3 py-1 rounded-full">15 MW</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-container left animate delay-2">
+                    <div class="timeline-content">
+                        <h3 data-translate="2023 - Илова кардани биогаз">2023 - Илова кардани биогаз</h3>
+                        <p data-translate="Оғози лоиҳаҳои биогазӣ дар минтақаҳои кӯҳистонӣ"></p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="bg-accent text-white text-xs px-3 py-1 rounded-full"
+                                data-translate="12 лоиҳа">12 лоиҳа</span>
+                            <span class="bg-primary text-white text-xs px-3 py-1 rounded-full">25 MW</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-container right animate delay-3">
+                    <div class="timeline-content">
+                        <h3 data-translate="2024 - Интишори миллиӣ">2024 - Интишори миллиӣ</h3>
+                        <p data-translate="Фаъолият дар ҳамаи вилоятҳо ва ноҳияҳои ҷумҳурӣ"></p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="bg-accent text-white text-xs px-3 py-1 rounded-full"
+                                data-translate="20 лоиҳа">20 лоиҳа</span>
+                            <span class="bg-primary text-white text-xs px-3 py-1 rounded-full">40 MW</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-container left animate delay-1">
+                    <div class="timeline-content">
+                        <h3 data-translate="2025 - Оғози кор дар хориҷа">2025 - Оғози кор дар хориҷа</h3>
+                        <p data-translate="Иҷрои аввалин лоиҳаҳо дар Ӯзбекистон ва Афғонистон"></p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="bg-accent text-white text-xs px-3 py-1 rounded-full">
+                                <span>25+</span> <span data-translate="лоиҳа">лоиҳа</span>
+                            </span>
+
+                            <span class="bg-primary text-white text-xs px-3 py-1 rounded-full">50+ MW</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="Лоиҳаҳои охирин">Лоиҳаҳои охирин</h2>
+                <div class="divider"></div>
+                <p data-translate="Таҳия ва татбиқи лоиҳаҳои мо дар саросари Тоҷикистон"></p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card animate">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                            alt="Solar Project">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-category" data-translate="Нерӯи офтобӣ">Нерӯи офтобӣ</div>
+                        <h3 class="project-title" data-translate="Системаи фотоэлектрикии мактаби №45"></h3>
+                        <p
+                            data-translate="Насби системаи 50 кВт барои таъмини нерӯи мактаби миёнаи №45 дар ноҳияи Файзобод">
+                        </p>
+                        <div class="project-meta">
+                            <div><i class="far fa-calendar"></i> 12.07.2023</div>
+                            <div><i class="fas fa-map-marker-alt"></i> <span data-translate="Ноҳияи Файзобод"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card animate delay-1">
+                    <div class="project-image">
+                        <img src="https://cdn.pixabay.com/photo/2022/01/10/15/29/wind-mills-6928590_1280.jpg"
+                            alt="Wind Project">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-category" data-translate="Нерӯи бодӣ">Нерӯи бодӣ</div>
+                        <h3 class="project-title" data-translate="Турбинаҳои бодии ВМКБ Памир-1"></h3>
+                        <p
+                            data-translate="Таҳия ва насби 5 турбинаи бодии 10 кВт дар ВМКБ Памир-1 дар вилояти Кӯҳистони Бадахшон">
+                            Таҳия ва насби 5 турбинаи бодии 10 кВт дар ВМКБ Памир-1 дар вилояти Кӯҳистони Бадахшон</p>
+                        <div class="project-meta">
+                            <div><i class="far fa-calendar"></i> 28.05.2023</div>
+                            <div><i class="fas fa-map-marker-alt"></i> <span data-translate="Вилояти МВКБ"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card animate delay-2">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                            alt="Education Project">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-category" data-translate="Маълумотӣ">Маълумотӣ</div>
+                        <h3 class="project-title" data-translate="Лоиҳаи Нерӯи тоза барои мактабҳо"></h3>
+                        <p
+                            data-translate="Таълими 1500 нафар хонанда дар 15 мактаби вилояти Суғд оид ба нерӯҳои тоза ва самаранокӣ">
+                            Таълими 1500 нафар хонанда дар 15 мактаби вилояти Суғд оид ба нерӯҳои тоза ва самаранокӣ</p>
+                        <div class="project-meta">
+                            <div><i class="far fa-calendar"></i> 15.04.2023</div>
+                            <div><i class="fas fa-map-marker-alt"></i> <span data-translate="Вилояти Суғд"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-button-container" style="margin-top: 50px;">
+            <a href="./projects.html" class="btn btn-outline" data-translate="Маълумоти бештар">Маълумоти
+                бештар </a>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="Лоиҳаҳои мо дар харита">Лоиҳаҳои мо дар харита</h2>
+                <div class="divider"></div>
+                <p data-translate="Ҷойгиршавии лоиҳаҳои иҷрошудаи мо дар саросари Тоҷикистон"></p>
+            </div>
+
+            <div class="map-container">
+                <div id="projectMap"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 data-translate="Дар бораи мо">Дар бораи мо</h4>
+                    <div class="footer-about">
+
+                        <p
+                            data-translate='"Неруи Тоза" - ташкилоти ғайридавлатӣ, ки ба рушди нерӯҳои тоза ва технологияҳои экологиявӣ дар Тоҷикистон машғул аст.'>
+                        </p>
+                        <p data-translate="Мо барои офаридани ояндаи пойдор ва тоза кӯшиш мекунем.">
+                        </p>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-translate="Пайвандҳо">Пайвандҳо</h4>
+                    <ul class="footer-links">
+                        <li><a href="./about.html"><i class="fas fa-chevron-right"></i> <span
+                                    data-translate="Дар бораи мо">Дар бораи мо</span></a></li>
+                        <li><a href="./services.html"><i class="fas fa-chevron-right"></i> <span
+                                    data-translate="Хидматҳо">Хидматҳо</span></a></li>
+                        <li><a href="./projects.html"><i class="fas fa-chevron-right"></i> <span
+                                    data-translate="Лоиҳаҳо">Лоиҳаҳо</span></a></li>
+                        <li><a href="./about.html"><i class="fas fa-chevron-right"></i> <span
+                                    data-translate="Маълумотнома">Маълумотнома</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-translate="Хидматҳо">Хидматҳо</h4>
+                    <ul class="footer-links">
+                        <li><a href="./oftob.html"><i class="fas fa-chevron-right"></i> <span
+                                    data-translate="Нерӯи офтобӣ">Нерӯи офтобӣ</span></a></li>
+                        <li><a href="./neru.html"><i class="fas fa-chevron-right"></i> <span
+                                    data-translate="Биогаз">Биогаз</span></a></li>
+                        <li><a href="./oftob.html"><i class="fas fa-chevron-right"></i> <span
+                                    data-translate="Самаранокии энергетикӣ">Самаранокии энергетикӣ</span></a></li>
+                        <li><a href="./seminar.html"><i class="fas fa-chevron-right"></i> <span
+                                    data-translate="Машваратҳо">Машваратҳо</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-translate="Тамос">Тамос</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span data-translate="734025, Душанбе, кӯчаи А. Сино, 29/2">734025, Душанбе, кӯчаи А. Сино,
+                                29/2</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+992 93 564 20 20</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>neruitoza@gmail.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span data-translate="Душанбе-Ҷумъа: 8:00 - 18:00">Душанбе-Ҷумъа: 8:00 - 18:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p data-translate="© 2023 &quot;Неруи Тоза&quot;. Ҳама ҳуқуқҳо ҳифз шудаанд.">© 2023 "Неруи Тоза". Ҳама
+                    ҳуқуқҳо ҳифз шудаанд.</p>
+                <p data-translate="Таҳиягар: Маркази технологияҳои пойдор">Таҳиягар: Маркази технологияҳои пойдор</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language data for translation
+        const translations = {
+            tg: {
+                // Header
+                "Неруи Тоза": "Неруи Тоза",
+                "Асосӣ": "Асосӣ",
+                "Фаолиятҳо": "Фаолиятҳо",
+                "Рушд": "Рушд",
+                "Лоиҳаҳо": "Лоиҳаҳо",
+                "Карта": "Карта",
+                "Тамос": "Тамос",
+
+                // Hero
+                "Неруи тоза барои ояндаи пойдор": "Неруи тоза барои ояндаи пойдор",
+                "Мо барои таҳия ва татбиқи ҳалли нерӯи тоза дар Тоҷикистон кор мекунем. Ҳамроҳи мо шавед, то ки шароити зистро беҳтар созем.": "Мо барои таҳия ва татбиқи ҳалли нерӯи тоза дар Тоҷикистон кор мекунем. Ҳамроҳи мо шавед, то ки шароити зистро беҳтар созем.",
+                "Лоиҳаҳои мо": "Лоиҳаҳои мо",
+                "Ҷадвали Рушд": "Ҷадвали Рушд",
+                "Лоиҳаҳои иҷрошуда": "Лоиҳаҳои иҷрошуда",
+                "Иқтидори умумии нерӯ": "Иқтидори умумии нерӯ",
+                "Оилаҳои манфиатбар": "Оилаҳои манфиатбар",
+
+                // Features
+                "Самтҳои фаъолияти мо": "Самтҳои фаъолияти мо",
+                "Сохтмони системаҳои фотоэлектрикӣ": "Сохтмони системаҳои фотоэлектрикӣ",
+                "Таҳия ва насби системаҳои нерӯи офтобӣ барои манзилҳо, корхонаҳо ва муассисаҳои давлатӣ": "Таҳия ва насби системаҳои нерӯи офтобӣ барои манзилҳо, корхонаҳо ва муассисаҳои давлатӣ",
+                "Истифодаи нерӯ аз биогаз": "Истифодаи нерӯ аз биогаз",
+                "Таҳқиқот ва татбиқи технологияҳои нави истифодаи биогаз дар шароити кӯҳистони Тоҷикистон": "Таҳқиқот ва татбиқи технологияҳои нави истифодаи биогаз дар шароити кӯҳистони Тоҷикистон",
+                "Машварати самаранокӣ": "Машварати самаранокӣ",
+                "Пешниҳоди ҳалли самарабахш барои коҳиш додани истифодаи нерӯ дар корхонаҳо ва манзилҳо": "Пешниҳоди ҳалли самарабахш барои коҳиш додани истифодаи нерӯ дар корхонаҳо ва манзилҳо",
+                "Дастаи Барномасозон": "Дастаи Барномасозон",
+                "Мо ҳалли инноватсионии диҷиталиро барои мушкилоти мураккаби иқтисодӣ ва иҷтимоӣ пешниҳод мекунем": "Мо ҳалли инноватсионии диҷиталиро барои мушкилоти мураккаби иқтисодӣ ва иҷтимоӣ пешниҳод мекунем",
+                "Инноватсияҳои Экологӣ": "Инноватсияҳои Экологӣ",
+                "Таҳия ва татбиқи технологияҳои пешрафта барои рушди устувори кишвар": "Таҳия ва татбиқи технологияҳои пешрафта барои рушди устувори кишвар",
+                "Маълумоти бештар": "Маълумоти бештар",
+
+                // Timeline
+                "Рушди мо сол ба сол": "Рушди мо сол ба сол",
+                "Таҳаввулот ва рушди мо аз соли 2021 то ҳол": "Таҳаввулот ва рушди мо аз соли 2021 то ҳол",
+                "2021 - Соли асосгузорӣ": "2021 - Соли асосгузорӣ",
+                "Таъсиси ташкилот ва иҷрои аввалин лоиҳаҳо дар ноҳияҳои ҷумҳурӣ": "Таъсиси ташкилот ва иҷрои аввалин лоиҳаҳо дар ноҳияҳои ҷумҳурӣ",
+                "2022 - Рушди минтақавӣ": "2022 - Рушди минтақавӣ",
+                "Васеъ кардани фаъолият ба вилоятҳои Суғд ва Хатлон": "Васеъ кардани фаъолият ба вилоятҳои Суғд ва Хатлон",
+                "2023 - Илова кардани биогаз": "2023 - Илова кардани биогаз",
+                "Оғози лоиҳаҳои биогазӣ дар минтақаҳои кӯҳистонӣ": "Оғози лоиҳаҳои биогазӣ дар минтақаҳои кӯҳистонӣ",
+                "2024 - Интишори миллиӣ": "2024 - Интишори миллиӣ",
+                "Фаъолият дар ҳамаи вилоятҳо ва ноҳияҳои ҷумҳурӣ": "Фаъолият дар ҳамаи вилоятҳо ва ноҳияҳои ҷумҳурӣ",
+                "2025 - Оғози кор дар хориҷа": "2025 - Оғози кор дар хориҷа",
+                "Иҷрои аввалин лоиҳаҳо дар Ӯзбекистон ва Афғонистон": "Иҷрои аввалин лоиҳаҳо дар Ӯзбекистон ва Афғонистон",
+                "25+ лоиҳа": "25+ лоиҳа ",
+
+                // Projects
+                "Лоиҳаҳои охирин": "Лоиҳаҳои охирин",
+                "Таҳия ва татбиқи лоиҳаҳои мо дар саросари Тоҷикистон": "Таҳия ва татбиқи лоиҳаҳои мо дар саросари Тоҷикистон",
+                "Нерӯи офтобӣ": "Нерӯи офтобӣ",
+                "Системаи фотоэлектрикии мактаби №45": "Системаи фотоэлектрикии мактаби №45",
+                "Насби системаи 50 кВт барои таъмини нерӯи мактаби миёнаи №45 дар ноҳияи Файзобод": "Насби системаи 50 кВт барои таъмини нерӯи мактаби миёнаи №45 дар ноҳияи Файзобод",
+                "Нерӯи бодӣ": "Нерӯи бодӣ",
+                "Турбинаҳои бодии ВМКБ Памир-1": "Турбинаҳои бодии ВМКБ \"Памир-1\"",
+                "Таҳия ва насби 5 турбинаи бодии 10 кВт дар ВМКБ Памир-1 дар вилояти Кӯҳистони Бадахшон": "Таҳия ва насби 5 турбинаи бодии 10 кВт дар ВМКБ \"Памир-1\" дар вилояти Кӯҳистони Бадахшон",
+                "Маълумотӣ": "Маълумотӣ",
+                "Лоиҳаи Нерӯи тоза барои мактабҳо": "Лоиҳаи \"Нерӯи тоза барои мактабҳо\"",
+                "Таълими 1500 нафар хонанда дар 15 мактаби вилояти Суғд оид ба нерӯҳои тоза ва самаранокӣ": "Таълими 1500 нафар хонанда дар 15 мактаби вилояти Суғд оид ба нерӯҳои тоза ва самаранокӣ",
+                "Ноҳияи Файзобод": "Ноҳияи Файзобод",
+                "Вилояти МВКБ": "Вилояти МВКБ",
+                "Вилояти Суғд": "Вилояти Суғд",
+
+                // Map
+                "Лоиҳаҳои мо дар харита": "Лоиҳаҳои мо дар харита",
+                "Ҷойгиршавии лоиҳаҳои иҷрошудаи мо дар саросари Тоҷикистон": "Ҷойгиршавии лоиҳаҳои иҷрошудаи мо дар саросари Тоҷикистон",
+
+                // Footer translations
+                "Дар бораи мо": "Дар бораи мо",
+                "\"Неруи Тоза\" - ташкилоти ғайридавлатӣ, ки ба рушди нерӯҳои тоза ва технологияҳои экологиявӣ дар Тоҷикистон машғул аст.": "\"Неруи Тоза\" - ташкилоти ғайридавлатӣ, ки ба рушди нерӯҳои тоза ва технологияҳои экологиявӣ дар Тоҷикистон машғул аст.",
+                "Мо барои офаридани ояндаи пойдор ва тоза кӯшиш мекунем.": "Мо барои офаридани ояндаи пойдор ва тоза кӯшиш мекунем.",
+                "Пайвандҳо": "Пайвандҳо",
+                "Хидматҳо": "Хидматҳо",
+                "Тамос": "Тамос",
+                "734025, Душанбе, кӯчаи А. Сино, 29/2": "734025, Душанбе, кӯчаи А. Сино, 29/2",
+                "Душанбе-Ҷумъа: 8:00 - 18:00": "Душанбе-Ҷумъа: 8:00 - 18:00",
+                "© 2023 \"Неруи Тоза\". Ҳама ҳуқуқҳо ҳифз шудаанд.": "© 2023 \"Неруи Тоза\". Ҳама ҳуқуқҳо ҳифз шудаанд.",
+                "Таҳиягар: Маркази технологияҳои пойдор": "Таҳиягар: Маркази технологияҳои пойдор",
+                "Дар бораи мо": "Дар бораи мо",
+                "Лоиҳаҳо": "Лоиҳаҳо",
+                "Маълумотнома": "Маълумотнома",
+                "Нерӯи офтобӣ": "Нерӯи офтобӣ",
+                "Биогаз": "Биогаз",
+                "Самаранокии энергетикӣ": "Самаранокии энергетикӣ",
+                "Машваратҳо": "Машваратҳо"
+            },
+            ru: {
+                // Header
+                "Неруи Тоза": "Неруи Тоза",
+                "Асосӣ": "Главная",
+                "Фаолиятҳо": "Деятельность",
+                "Рушд": "Развитие",
+                "Лоиҳаҳо": "Проекты",
+                "Карта": "Карта",
+                "Тамос": "Контакты",
+
+                // Hero
+                "Неруи тоза барои ояндаи пойдор": "Чистая энергия для устойчивого будущего",
+                "Мо барои таҳия ва татбиқи ҳалли нерӯи тоза дар Тоҷикистон кор мекунем. Ҳамроҳи мо шавед, то ки шароити зистро беҳтар созем.": "Мы работаем над разработкой и внедрением решений в области чистой энергии в Таджикистане. Присоединяйтесь к нам, чтобы сделать условия жизни лучше.",
+                "Лоиҳаҳои мо": "Наши проекты",
+                "Ҷадвали Рушд": "График развития",
+                "Лоиҳаҳои иҷрошуда": "Реализованные проекты",
+                "Иқтидори умумии нерӯ": "Общая мощность",
+                "Оилаҳои манфиатбар": "Бенефициарные семьи",
+
+                // Features
+                "Самтҳои фаъолияти мо": "Направления деятельности",
+                "Сохтмони системаҳои фотоэлектрикӣ": "Строительство фотоэлектрических систем",
+                "Таҳия ва насби системаҳои нерӯи офтобӣ барои манзилҳо, корхонаҳо ва муассисаҳои давлатӣ": "Разработка и установка солнечных энергосистем для домов, предприятий и государственных учреждений",
+                "Истифодаи нерӯ аз биогаз": "Использование энергии биогаза",
+                "Таҳқиқот ва татбиқи технологияҳои нави истифодаи биогаз дар шароити кӯҳистони Тоҷикистон": "Исследование и внедрение новых технологий использования биогаза в горных условиях Таджикистана",
+                "Машварати самаранокӣ": "Консультации по эффективности",
+                "Пешниҳоди ҳалли самарабахш барои коҳиш додани истифодаи нерӯ дар корхонаҳо ва манзилҳо": "Предложение эффективных решений для снижения энергопотребления на предприятиях и в домах",
+                "Дастаи Барномасозон": "Команда программистов",
+                "Мо ҳалли инноватсионии диҷиталиро барои мушкилоти мураккаби иқтисодӣ ва иҷтимоӣ пешниҳод мекунем": "Мы предлагаем инновационные цифровые решения для сложных экономических и социальных проблем",
+                "Инноватсияҳои Экологӣ": "Экологические инновации",
+                "Таҳия ва татбиқи технологияҳои пешрафта барои рушди устувори кишвар": "Разработка и внедрение передовых технологий для устойчивого развития страны",
+                "Маълумоти бештар": "Подробнее",
+
+                // Timeline
+                "Рушди мо сол ба сол": "Наше развитие по годам",
+                "Таҳаввулот ва рушди мо аз соли 2021 то ҳол": "Наша эволюция и развитие с 2021 года по настоящее время",
+                "2021 - Соли асосгузорӣ": "2021 - Год основания",
+                "Таъсиси ташкилот ва иҷрои аввалин лоиҳаҳо дар ноҳияҳои ҷумҳурӣ": "Создание организации и реализация первых проектов в районах республики",
+                "5 лоиҳа": "5 проектов",
+                "2022 - Рушди минтақавӣ": "2022 - Региональное развитие",
+                "Васеъ кардани фаъолият ба вилоятҳои Суғд ва Хатлон": "Расширение деятельности в Согдийскую и Хатлонскую области",
+                "8 лоиҳа": "8 проектов",
+                "2023 - Илова кардани биогаз": "2023 - Добавление биогаза",
+                "Оғози лоиҳаҳои биогазӣ дар минтақаҳои кӯҳистонӣ": "Запуск биогазовых проектов в горных районах",
+                "12 лоиҳа": "12 проектов",
+                "2024 - Интишори миллиӣ": "2024 - Национальное распространение",
+                "Фаъолият дар ҳамаи вилоятҳо ва ноҳияҳои ҷумҳурӣ": "Деятельность во всех областях и районах республики",
+                "20 лоиҳа": "20 проектов",
+                "2025 - Оғози кор дар хориҷа": "2025 - Начало работы за рубежом",
+                "Иҷрои аввалин лоиҳаҳо дар Ӯзбекистон ва Афғонистон": "Реализация первых проектов в Узбекистане и Афганистане",
+                "25+ лоиҳа": "25+ проектов",
+
+                // Projects
+                "Лоиҳаҳои охирин": "Последние проекты",
+                "Таҳия ва татбиқи лоиҳаҳои мо дар саросари Тоҷикистон": "Разработка и реализация наших проектов по всему Таджикистану",
+                "Нерӯи офтобӣ": "Солнечная энергия",
+                "Системаи фотоэлектрикии мактаби №45": "Фотоэлектрическая система школы №45",
+                "Насби системаи 50 кВт барои таъмини нерӯи мактаби миёнаи №45 дар ноҳияи Файзобод": "Установка 50 кВт системы для средней школы №45 в районе Файзобад",
+                "Нерӯи бодӣ": "Ветровая энергия",
+                "Турбинаҳои бодии ВМКБ Памир-1": "Ветровые турбины ГБАО \"Памир-1\"",
+                "Таҳия ва насби 5 турбинаи бодии 10 кВт дар ВМКБ Памир-1 дар вилояти Кӯҳистони Бадахшон": "Разработка и установка 5 турбин мощностью 10 кВт в ГБАО \"Памир-1\" в Горно-Бадахшанской области",
+                "Маълумотӣ": "Образовательный",
+                "Лоиҳаи Нерӯи тоза барои мактабҳо": "Проект \"Чистая энергия для школ\"",
+                "Таълими 1500 нафар хонанда дар 15 мактаби вилояти Суғд оид ба нерӯҳои тоза ва самаранокӣ": "Обучение 1500 учащихся в 15 школах Согдийской области по вопросам чистой энергии и энергоэффективности",
+                "Ноҳияи Файзобод": "Файзабадский район",
+                "Вилояти МВКБ": "ГБАО",
+                "Вилояти Суғд": "Согдийская область",
+
+                // Map
+                "Лоиҳаҳои мо дар харита": "Наши проекты на карте",
+                "Ҷойгиршавии лоиҳаҳои иҷрошудаи мо дар саросари Тоҷикистон": "Расположение наших реализованных проектов по всему Таджикистану",
+
+                // Footer translations
+                "Дар бораи мо": "О нас",
+                "\"Неруи Тоза\" - ташкилоти ғайридавлатӣ, ки ба рушди нерӯҳои тоза ва технологияҳои экологиявӣ дар Тоҷикистон машғул аст.": "\"Нери Тоза\" — общественная организация, занимающаяся развитием чистой энергии и экологических технологий в Таджикистане.",
+                "Мо барои офаридани ояндаи пойдор ва тоза кӯшиш мекунем.": "Мы работаем над созданием устойчивого и чистого будущего.",
+
+                "Пайвандҳо": "Ссылки",
+                "Хидматҳо": "Услуги",
+                "Тамос": "Контакты",
+                "734025, Душанбе, кӯчаи А. Сино, 29/2": "734025, Душанбе, ул. А. Сино, 29/2",
+                "Душанбе-Ҷумъа: 8:00 - 18:00": "Душанбе-Пятница: 8:00 - 18:00",
+                "© 2023 \"Неруи Тоза\". Ҳама ҳуқуқҳо ҳифз шудаанд.": "© 2023 \"Нери Тоза\". Все права защищены.",
+                "Таҳиягар: Маркази технологияҳои пойдор": "Разработчик: Центр устойчивых технологий",
+                "Дар бораи мо": "О нас",
+                "Лоиҳаҳо": "Проекты",
+                "Маълумотнома": "Брошюра",
+                "Нерӯи офтобӣ": "Солнечная энергия",
+                "Биогаз": "Биогаз",
+                "Самаранокии энергетикӣ": "Энергоэффективность",
+                "Машваратҳо": "Консультации"
+
+            },
+            en: {
+                // Header
+                "Неруи Тоза": "Nerui Toza",
+                "Асосӣ": "Home",
+                "Фаолиятҳо": "Activities",
+                "Рушд": "Progress",
+                "Лоиҳаҳо": "Projects",
+                "Карта": "Map",
+                "Тамос": "Contact",
+
+                // Hero
+                "Неруи тоза барои ояндаи пойдор": "Clean energy for sustainable future",
+                "Мо барои таҳия ва татбиқи ҳалли нерӯи тоза дар Тоҷикистон кор мекунем. Ҳамроҳи мо шавед, то ки шароити зистро беҳтар созем.": "We work on developing and implementing clean energy solutions in Tajikistan. Join us to make living conditions better.",
+                "Лоиҳаҳои мо": "Our projects",
+                "Ҷадвали Рушд": "Progress Timeline",
+                "Лоиҳаҳои иҷрошуда": "Completed projects",
+                "Иқтидори умумии нерӯ": "Total capacity",
+                "Оилаҳои манфиатбар": "Beneficiary families",
+
+                // Features
+                "Самтҳои фаъолияти мо": "Our activities",
+                "Сохтмони системаҳои фотоэлектрикӣ": "Photovoltaic systems construction",
+                "Таҳия ва насби системаҳои нерӯи офтобӣ барои манзилҳо, корхонаҳо ва муассисаҳои давлатӣ": "Development and installation of solar power systems for homes, businesses and government institutions",
+                "Истифодаи нерӯ аз биогаз": "Biogas energy utilization",
+                "Таҳқиқот ва татбиқи технологияҳои нави истифодаи биогаз дар шароити кӯҳистони Тоҷикистон": "Research and implementation of new biogas utilization technologies in Tajikistan's mountainous conditions",
+                "Машварати самаранокӣ": "Efficiency consulting",
+                "Пешниҳоди ҳалли самарабахш барои коҳиш додани истифодаи нерӯ дар корхонаҳо ва манзилҳо": "Offering efficient solutions to reduce energy consumption in businesses and homes",
+                "Дастаи Барномасозон": "Programming team",
+                "Мо ҳалли инноватсионии диҷиталиро барои мушкилоти мураккаби иқтисодӣ ва иҷтимоӣ пешниҳод мекунем": "We provide innovative digital solutions for complex economic and social problems",
+                "Инноватсияҳои Экологӣ": "Ecological innovations",
+                "Таҳия ва татбиқи технологияҳои пешрафта барои рушди устувори кишвар": "Development and implementation of advanced technologies for sustainable country development",
+                "Маълумоти бештар": "Learn more",
+
+                // Timeline
+                "Рушди мо сол ба сол": "Our year-by-year progress",
+                "Таҳаввулот ва рушди мо аз соли 2021 то ҳол": "Our evolution and development from 2021 to present",
+                "2021 - Соли асосгузорӣ": "2021 - Foundation year",
+                "Таъсиси ташкилот ва иҷрои аввалин лоиҳаҳо дар ноҳияҳои ҷумҳурӣ": "Organization establishment and implementation of first projects in regions",
+                "5 лоиҳа": "5 projects",
+                "2022 - Рушди минтақавӣ": "2022 - Regional expansion",
+                "Васеъ кардани фаъолият ба вилоятҳои Суғд ва Хатлон": "Expanding activities to Sughd and Khatlon regions",
+                "8 лоиҳа": "8 projects",
+                "2023 - Илова кардани биогаз": "2023 - Adding biogas",
+                "Оғози лоиҳаҳои биогазӣ дар минтақаҳои кӯҳистонӣ": "Launch of biogas projects in mountainous areas",
+                "12 лоиҳа": "12 projects",
+                "2024 - Интишори миллиӣ": "2024 - National expansion",
+                "Фаъолият дар ҳамаи вилоятҳо ва ноҳияҳои ҷумҳурӣ": "Operations in all regions and districts of the country",
+                "20 лоиҳа": "20 projects",
+                "2025 - Оғози кор дар хориҷа": "2025 - International expansion",
+                "Иҷрои аввалин лоиҳаҳо дар Ӯзбекистон ва Афғонистон": "Implementation of first projects in Uzbekistan and Afghanistan",
+                "25+ лоиҳа": "25+ projects",
+
+                // Projects
+                "Лоиҳаҳои охирин": "Recent projects",
+                "Таҳия ва татбиқи лоиҳаҳои мо дар саросари Тоҷикистон": "Development and implementation of our projects throughout Tajikistan",
+                "Нерӯи офтобӣ": "Solar energy",
+                "Системаи фотоэлектрикии мактаби №45": "Photovoltaic system of school №45",
+                "Насби системаи 50 кВт барои таъмини нерӯи мактаби миёнаи №45 дар ноҳияи Файзобод": "Installation of a 50 kW system to supply electricity to secondary school №45 in Fayzobod district",
+                "Нерӯи бодӣ": "Wind energy",
+                "Турбинаҳои бодии ВМКБ Памир-1": "Wind turbines of GBAO \"Pamir-1\"",
+                "Таҳия ва насби 5 турбинаи бодии 10 кВт дар ВМКБ Памир-1 дар вилояти Кӯҳистони Бадахшон": "Development and installation of 5 wind turbines with 10 kW capacity in GBAO \"Pamir-1\" in Gorno-Badakhshan region",
+                "Маълумотӣ": "Educational",
+                "Лоиҳаи Нерӯи тоза барои мактабҳо": "\"Clean energy for schools\" project",
+                "Таълими 1500 нафар хонанда дар 15 мактаби вилояти Суғд оид ба нерӯҳои тоза ва самаранокӣ": "Training of 1500 students in 15 schools of Sughd region on clean energy and efficiency",
+                "Ноҳияи Файзобод": "Fayzobod district",
+                "Вилояти МВКБ": "GBAO",
+                "Вилояти Суғд": "Sughd region",
+
+                // Map
+                "Лоиҳаҳои мо дар харита": "Our projects on the map",
+                "Ҷойгиршавии лоиҳаҳои иҷрошудаи мо дар саросари Тоҷикистон": "Locations of our implemented projects across Tajikistan",
+
+
+                // Footer translations
+                "Дар бораи мо": "About Us",
+                "\"Неруи Тоза\" - ташкилоти ғайридавлатӣ, ки ба рушди нерӯҳои тоза ва технологияҳои экологиявӣ дар Тоҷикистон машғул аст.": "\"Nerui Toza\" is a non-governmental organization working on clean energy and environmental technologies in Tajikistan.",
+                "Мо барои офаридани ояндаи пойдор ва тоза кӯшиш мекунем.": "We strive to create a sustainable and clean future.",
+                "Пайвандҳо": "Links",
+                "Хидматҳо": "Services",
+                "Тамос": "Contact",
+                "734025, Душанбе, кӯчаи А. Сино, 29/2": "734025, Dushanbe, A. Sino str., 29/2",
+                "Душанбе-Ҷумъа: 8:00 - 18:00": "Dushanbe-Friday: 8:00 AM - 6:00 PM",
+                "© 2023 \"Неруи Тоза\". Ҳама ҳуқуқҳо ҳифз шудаанд.": "© 2023 \"Nerui Toza\". All rights reserved.",
+                "Таҳиягар: Маркази технологияҳои пойдор": "Developer: Center for Sustainable Technologies",
+                "Дар бораи мо": "About Us",
+                "Лоиҳаҳо": "Projects",
+                "Маълумотнома": "Brochure",
+                "Нерӯи офтобӣ": "Solar Energy",
+                "Биогаз": "Biogas",
+                "Самаранокии энергетикӣ": "Energy Efficiency",
+                "Машваратҳо": "Consultations"
+            }
+        };
+
+        // Language Switching Functionality
+        function switchLanguage(lang) {
+            // Update all translatable elements
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // Update map popups if needed
+            if (typeof updateMapPopups === 'function') {
+                updateMapPopups(lang);
+            }
+
+            // Update active language button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Store selected language in localStorage
+            localStorage.setItem('selectedLanguage', lang);
+        }
+
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            // Add data-translate attributes to all elements that need translation
+            document.querySelectorAll('h1, h2, h3, h4, h5, p, span, a:not([href]), button').forEach(el => {
+                if (el.textContent.trim() !== '') {
+                    el.setAttribute('data-translate', el.textContent.trim());
+                }
+            });
+
+            // Check for saved language or use Tajik as default
+            const savedLang = localStorage.getItem('selectedLanguage') || 'tg';
+            switchLanguage(savedLang);
+
+            // Add click event to language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    switchLanguage(this.dataset.lang);
+                });
+            });
+
+            // Initialize animations
+            initAnimations();
+        });
+
+        // Mobile Navigation
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu if open
+                    mobileToggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Initialize map
+        const map = L.map('projectMap').setView([38.56, 71.00], 7);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Add project markers
+        const projects = [
+            {
+                name_tg: "Системаи фотоэлектрикии мактаби №45",
+                name_ru: "Фотоэлектрическая система школы №45",
+                name_en: "Photovoltaic system of school №45",
+                coords: [38.54, 69.00],
+                type: "solar"
+            },
+            {
+                name_tg: "Турбинаҳои бодии ВМКБ 'Памир-1'",
+                name_ru: "Ветровые турбины ГБАО 'Памир-1'",
+                name_en: "Wind turbines of GBAO 'Pamir-1'",
+                coords: [37.50, 72.20],
+                type: "wind"
+            },
+            {
+                name_tg: "Лоиҳаи 'Нерӯи тоза барои мактабҳо'",
+                name_ru: "Проект 'Чистая энергия для школ'",
+                name_en: "'Clean energy for schools' project",
+                coords: [39.90, 69.00],
+                type: "education"
+            },
+            {
+                name_tg: "Системаи нерӯи офтобӣ барои клиника",
+                name_ru: "Солнечная энергосистема для клиники",
+                name_en: "Solar power system for clinic",
+                coords: [38.30, 69.40],
+                type: "solar"
+            },
+            {
+                name_tg: "Турбинаҳои бодии ноҳияи Дарвоз",
+                name_ru: "Ветровые турбины Дарвозского района",
+                name_en: "Wind turbines of Darvoz district",
+                coords: [38.45, 70.80],
+                type: "wind"
+            }
+        ];
+
+        projects.forEach(project => {
+            let iconColor;
+            if (project.type === "solar") iconColor = "orange";
+            else if (project.type === "wind") iconColor = "blue";
+            else iconColor = "green";
+
+            const marker = L.marker(project.coords, {
+                icon: L.divIcon({
+                    className: 'custom-icon',
+                    html: `<div style="background-color: ${iconColor}; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white;"></div>`,
+                    iconSize: [20, 20]
+                })
+            }).addTo(map);
+
+            // Multilingual popup content
+            const popupContent = `
+                <div>
+                    <b class="popup-title-tg">${project.name_tg}</b>
+                    <b class="popup-title-ru">${project.name_ru}</b>
+                    <b class="popup-title-en">${project.name_en}</b>
+                    <br>
+                    <span class="popup-type-tg">Навъи лоиҳа: ${project.type === "solar" ? "Нерӯи офтобӣ" : project.type === "wind" ? "Нерӯи бодӣ" : "Маълумотӣ"}</span>
+                    <span class="popup-type-ru">Тип проекта: ${project.type === "solar" ? "Солнечная энергия" : project.type === "wind" ? "Ветровая энергия" : "Образовательный"}</span>
+                    <span class="popup-type-en">Project type: ${project.type === "solar" ? "Solar energy" : project.type === "wind" ? "Wind energy" : "Educational"}</span>
+                </div>
+            `;
+
+            marker.bindPopup(popupContent);
+
+            // Initially hide all language versions
+            marker._popup._content.querySelectorAll('.popup-title-tg, .popup-title-ru, .popup-title-en, .popup-type-tg, .popup-type-ru, .popup-type-en').forEach(el => {
+                el.style.display = 'none';
+            });
+        });
+
+        // Update map popups when language changes
+        function updateMapPopups(lang) {
+            document.querySelectorAll('.popup-title-tg, .popup-title-ru, .popup-title-en, .popup-type-tg, .popup-type-ru, .popup-type-en').forEach(el => {
+                el.style.display = 'none';
+            });
+
+            document.querySelectorAll(`.popup-title-${lang}, .popup-type-${lang}`).forEach(el => {
+                el.style.display = '';
+            });
+        }
+
+        // Initialize animations
+        function initAnimations() {
+            // GSAP Animations
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Animate elements when they come into view
+            gsap.utils.toArray('.animate').forEach((el, i) => {
+                gsap.from(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 80%",
+                        toggleActions: "play none none none"
+                    },
+                    opacity: 0,
+                    y: 50,
+                    duration: 0.8,
+                    delay: i * 0.1
+                });
+            });
+
+            // Hero text animation
+            gsap.from(".hero h1, .hero p", {
+                duration: 1,
+                y: 50,
+                opacity: 0,
+                stagger: 0.2,
+                ease: "power3.out"
+            });
+
+            // Button animations
+            gsap.from(".hero-buttons a", {
+                duration: 0.8,
+                y: 30,
+                opacity: 0,
+                stagger: 0.1,
+                delay: 0.5,
+                ease: "back.out(1.7)"
+            });
+
+            // Stats animation
+            gsap.from(".stat-item", {
+                scrollTrigger: {
+                    trigger: ".hero-stats",
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                duration: 0.6,
+                y: 30,
+                opacity: 0,
+                stagger: 0.2,
+                ease: "back.out(1.2)"
+            });
+        }
+    </script>
+</body>
+
+</html>

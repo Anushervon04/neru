@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="tg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дастаи Барномасозон - Эҷодкунандагони ҳалли диҷиталӣ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2962ff;
+            --primary-dark: #0039cb;
+            --primary-light: #768fff;
+            --accent: #00c853;
+            --accent-dark: #009624;
+            --gold: #ffd600;
+            --light: #f5f5f6;
+            --text: #263238;
+            --text-light: #78909c;
+            --white: #ffffff;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .section-title .divider {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 16px 38px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            font-size: 1rem;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .lang-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .lang-btn:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 800px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80') center/cover;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-text {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.9;
+        }
+
+        /* Team Section */
+        .team {
+            background-color: var(--white);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .team-member {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .team-member:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 25px;
+            border: 5px solid var(--primary-light);
+            transition: var(--transition);
+        }
+
+        .team-member:hover .member-photo {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .team-member h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+
+        .member-position {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .member-skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .skill-tag {
+            background: var(--primary-light);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border-radius: 50%;
+            color: var(--primary);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Projects Section */
+        .projects {
+            background: linear-gradient(to right, rgba(41, 98, 255, 0.05), rgba(0, 200, 83, 0.05));
+        }
+
+        .projects-tabs {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .projects-tab-buttons {
+            display: flex;
+            background: var(--light);
+            border-bottom: 1px solid #eee;
+        }
+
+        .projects-tab-btn {
+            flex: 1;
+            padding: 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .projects-tab-btn.active {
+            color: var(--primary-dark);
+            background: white;
+        }
+
+        .projects-tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .projects-tab-content {
+            display: none;
+            padding: 40px;
+        }
+
+        .projects-tab-content.active {
+            display: block;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-category {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tech-tag {
+            background: var(--primary-light);
+            color: white;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Future Plans Section */
+        .future-plans {
+            background-color: var(--white);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: var(--primary-light);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::after {
+            right: -10px;
+        }
+
+        .right::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: var(--light);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-date {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(to right, rgba(0, 200, 83, 0.05), rgba(41, 98, 255, 0.05));
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-text h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+
+        .contact-form {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--primary-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 200, 83, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 100px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-about p {
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            color: var(--accent);
+        }
+
+        .footer-social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .footer-social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .footer-social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .left::after,
+            .right::after {
+                left: 21px;
+            }
+            
+            .right {
+                left: 0%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 90px;
+                left: 0;
+                background: var(--white);
+                width: 100%;
+                flex-direction: column;
+                padding: 30px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .projects-tab-buttons {
+                flex-direction: column;
+            }
+            
+            .projects-tab-btn {
+                text-align: left;
+                border-bottom: 1px solid #eee;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <div class="lang-btn active" data-lang="tg">ТҶ</div>
+        <div class="lang-btn" data-lang="ru">РУ</div>
+        <div class="lang-btn" data-lang="en">EN</div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="logo-text" data-translate="Дастаи Барномасозон">Дастаи <span data-translate="Барномасозон">Барномасозон</span></div>
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="#" class="active" data-translate="Асосӣ">Асосӣ</a></li>
+                    <li><a href="#team" data-translate="Даста">Даста</a></li>
+                    <li><a href="#projects" data-translate="Лоиҳаҳо">Лоиҳаҳо</a></li>
+                    <li><a href="#future" data-translate="Нақшаҳо">Нақшаҳо</a></li>
+                    <li><a href="./contact.html" data-translate="Тамос">Тамос</a></li>
+                </ul>
+                
+                <div class="mobile-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-translate="Дастаи Барномасозони Профессионалӣ">Дастаи Барномасозони Профессионалӣ</h1>
+                <p data-translate="Мо ҳалли инноватсионии диҷиталиро барои мушкилоти мураккаби иқтисодӣ ва иҷтимоӣ пешниҳод мекунем">Мо ҳалли инноватсионии диҷиталиро барои мушкилоти мураккаби иқтисодӣ ва иҷтимоӣ пешниҳод мекунем</p>
+                
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn" data-translate="Лоиҳаҳои Мо">Лоиҳаҳои Мо</a>
+                    <a href="#contact" class="btn btn-outline" data-translate="Тамос">Тамос</a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-text" data-translate="Лоиҳаҳои иҷрошуда">Лоиҳаҳои иҷрошуда</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-text" data-translate="Корфармоён">Корфармоён</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-text" data-translate="Қаноатмандии муштариён">Қаноатмандии муштариён</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section team" id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="Дастаи Мо">Дастаи Мо</h2>
+                <div class="divider"></div>
+                <p data-translate="Маҳорати баланд ва таҷрибаи зиёд дар соҳаи барномасозӣ">Маҳорати баланд ва таҷрибаи зиёд дар соҳаи барномасозӣ</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Team Member" class="member-photo">
+                    <h3 data-translate="Фарход Ҷумъаев">Фарход Ҷумъаев</h3>
+                    <span class="member-position" data-translate="Сарбарномасоз">Сарбарномасоз</span>
+                    <div class="member-skills">
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                    </div>
+                    <p data-translate="5 сол таҷриба дар таҳияи веб-барномаҳои мураккаб">5 сол таҷриба дар таҳияи веб-барномаҳои мураккаб</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Team Member" class="member-photo">
+                    <h3 data-translate="Зебо Раҳимова">Зебо Раҳимова</h3>
+                    <span class="member-position" data-translate="Дизайнери UX/UI">Дизайнери UX/UI</span>
+                    <div class="member-skills">
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Adobe XD</span>
+                        <span class="skill-tag">Photoshop</span>
+                    </div>
+                    <p data-translate="Таҳияи интерфейсҳои зебо ва корбарифрендӣ барои барномаҳо">Таҳияи интерфейсҳои зебо ва корбарифрендӣ барои барномаҳо</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-behance"></i></a>
+                        <a href="#"><i class="fab fa-dribbble"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Team Member" class="member-photo">
+                    <h3 data-translate="Алишер Саидов">Алишер Саидов</h3>
+                    <span class="member-position" data-translate="Мутахассиси Backend">Мутахассиси Backend</span>
+                    <div class="member-skills">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                    </div>
+                    <p data-translate="Таҳияи логикаи серверӣ ва системаҳои пурқувва">Таҳияи логикаи серверӣ ва системаҳои пурқувва</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-stack-overflow"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section projects" id="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="Лоиҳаҳои Мо">Лоиҳаҳои Мо</h2>
+                <div class="divider"></div>
+                <p data-translate="Маҳсулоти диҷиталии таҳияшудаи мо барои корфармоён">Маҳсулоти диҷиталии таҳияшудаи мо барои корфармоён</p>
+            </div>
+            
+            <div class="projects-tabs">
+                <div class="projects-tab-buttons">
+                    <button class="projects-tab-btn active" data-tab="web" data-translate="Веб-барномаҳо">Веб-барномаҳо</button>
+                    <button class="projects-tab-btn" data-tab="mobile" data-translate="Барномаҳои Mobile">Барномаҳои Mobile</button>
+                    <button class="projects-tab-btn" data-tab="ai" data-translate="AI ва Малумот">AI ва Малумот</button>
+                </div>
+                
+                <div class="projects-tab-content active" id="web">
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <div class="project-image">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Project">
+                            </div>
+                            <div class="project-content">
+                                <div class="project-category" data-translate="Веб-барнома">Веб-барнома</div>
+                                <h3 class="project-title" data-translate="Системаи идоракунии CRM">Системаи идоракунии CRM</h3>
+                                <div class="project-tech">
+                                    <span class="tech-tag">React</span>
+                                    <span class="tech-tag">Node.js</span>
+                                    <span class="tech-tag">MongoDB</span>
+                                </div>
+                                <p data-translate="Системаи идоракунии муносибатҳо бо муштариён барои ширкати калон">Системаи идоракунии муносибатҳо бо муштариён барои ширкати калон</p>
+                                <div class="project-meta">
+                                    <div><i class="far fa-calendar"></i> <span data-translate="12.07.2023">12.07.2023</span></div>
+                                    <div><i class="fas fa-user"></i> <span data-translate="3 барномасоз">3 барномасоз</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-image">
+                                <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Project">
+                            </div>
+                            <div class="project-content">
+                                <div class="project-category" data-translate="Веб-барнома">Веб-барнома</div>
+                                <h3 class="project-title" data-translate="Мағозаи онлайн">Мағозаи онлайн</h3>
+                                <div class="project-tech">
+                                    <span class="tech-tag">Vue.js</span>
+                                    <span class="tech-tag">Laravel</span>
+                                    <span class="tech-tag">MySQL</span>
+                                </div>
+                                <p data-translate="Мағозаи онлайн бо системаи пешниҳоди маҳсулот бо истифода аз AI">Мағозаи онлайн бо системаи пешниҳоди маҳсулот бо истифода аз AI</p>
+                                <div class="project-meta">
+                                    <div><i class="far fa-calendar"></i> <span data-translate="28.05.2023">28.05.2023</span></div>
+                                    <div><i class="fas fa-user"></i> <span data-translate="2 барномасоз">2 барномасоз</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="projects-tab-content" id="mobile">
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <div class="project-image">
+                                <img src="https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Project">
+                            </div>
+                            <div class="project-content">
+                                <div class="project-category" data-translate="Барномаи Mobile">Барномаи Mobile</div>
+                                <h3 class="project-title" data-translate="Барномаи таҳсили онлайн">Барномаи таҳсили онлайн</h3>
+                                <div class="project-tech">
+                                    <span class="tech-tag">Flutter</span>
+                                    <span class="tech-tag">Firebase</span>
+                                </div>
+                                <p data-translate="Барномаи таҳсили онлайн барои кӯдакон бо воситаи бозиҳои интерактивӣ">Барномаи таҳсили онлайн барои кӯдакон бо воситаи бозиҳои интерактивӣ</p>
+                                <div class="project-meta">
+                                    <div><i class="far fa-calendar"></i> <span data-translate="15.04.2023">15.04.2023</span></div>
+                                    <div><i class="fas fa-user"></i> <span data-translate="4 барномасоз">4 барномасоз</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="projects-tab-content" id="ai">
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <div class="project-image">
+                                <img src="https://images.unsplash.com/photo-1677442135136-760c813a743d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Project">
+                            </div>
+                            <div class="project-content">
+                                <div class="project-category" data-translate="AI ва Малумот">AI ва Малумот</div>
+                                <h3 class="project-title" data-translate="Системаи пешгӯии фурӯш">Системаи пешгӯии фурӯш</h3>
+                                <div class="project-tech">
+                                    <span class="tech-tag">Python</span>
+                                    <span class="tech-tag">TensorFlow</span>
+                                    <span class="tech-tag">Pandas</span>
+                                </div>
+                                <p data-translate="Модели AI барои пешгӯии фурӯши маҳсулот дар асоси маълумоти таърихӣ">Модели AI барои пешгӯии фурӯши маҳсулот дар асоси маълумоти таърихӣ</p>
+                                <div class="project-meta">
+                                    <div><i class="far fa-calendar"></i> <span data-translate="10.03.2023">10.03.2023</span></div>
+                                    <div><i class="fas fa-user"></i> <span data-translate="2 барномасоз">2 барномасоз</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Plans Section -->
+    <section class="section future-plans" id="future">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="Нақшаҳои Оянда">Нақшаҳои Оянда</h2>
+                <div class="divider"></div>
+                <p data-translate="Лоиҳаҳои ояндаи мо ва руҳияи рушди даста">Лоиҳаҳои ояндаи мо ва руҳияи рушди даста</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date" data-translate="2024 - Қисми 1">2024 - Қисми 1</div>
+                        <h3 class="timeline-title" data-translate="Курсҳои омӯзиши барномасозӣ">Курсҳои омӯзиши барномасозӣ</h3>
+                        <p data-translate="Оғози барномаи омӯзиши барномасозӣ барои ҷавонони тоҷик бо мақсади тайёр кардани мутахассисони нав">Оғози барномаи омӯзиши барномасозӣ барои ҷавонони тоҷик бо мақсади тайёр кардани мутахассисони нав</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date" data-translate="2024 - Қисми 2">2024 - Қисми 2</div>
+                        <h3 class="timeline-title" data-translate="Интишори китоби дарсӣ">Интишори китоби дарсӣ</h3>
+                        <p data-translate="Таҳия ва интишори китоби дарсии 'Барномасозӣ бо Python' ба забони тоҷикӣ">Таҳия ва интишори китоби дарсии 'Барномасозӣ бо Python' ба забони тоҷикӣ</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date" data-translate="2025">2025</div>
+                        <h3 class="timeline-title" data-translate="Лабораторияи AI">Лабораторияи AI</h3>
+                        <p data-translate="Таъсиси лабораторияи таҳқиқотии зеҳни сунъӣ барои таҳияи ҳалли инноватсионӣ">Таъсиси лабораторияи таҳқиқотии зеҳни сунъӣ барои таҳияи ҳалли инноватсионӣ</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date" data-translate="2026">2026</div>
+                        <h3 class="timeline-title" data-translate="Дастгоҳи миллии IT">Дастгоҳи миллии IT</h3>
+                        <p data-translate="Таҳияи дастгоҳи миллии IT барои рушди соҳаи технологияҳо дар Тоҷикистон">Таҳияи дастгоҳи миллии IT барои рушди соҳаи технологияҳо дар Тоҷикистон</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="Тамос бо Мо">Тамос бо Мо</h2>
+                <div class="divider"></div>
+                <p data-translate="Агар шумо лоиҳа ё идеяи ҷолибе доред, бо мо тамос гиред">Агар шумо лоиҳа ё идеяи ҷолибе доред, бо мо тамос гиред</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <ul>
+                        <li>
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4 data-translate="Суроғаи мо">Суроғаи мо</h4>
+                                <p data-translate="734025, Душанбе, кӯчаи Шерали Ҷӯраев 5">734025, Душанбе, кӯчаи Шерали Ҷӯраев 5</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4 data-translate="Телефон">Телефон</h4>
+                                <p>+992 93 123 4567</p>
+                                <p>+992 98 765 4321</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4 data-translate="Почтаи электронӣ">Почтаи электронӣ</h4>
+                                <p>info@devteam.tj</p>
+                                <p>projects@devteam.tj</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name" data-translate="Ному насаб">Ному насаб</label>
+                            <input type="text" id="name" placeholder="Номи шуморо ворид кунед" data-translate-placeholder="Номи шуморо ворид кунед">
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-translate="Почтаи электронӣ">Почтаи электронӣ</label>
+                            <input type="email" id="email" placeholder="Email-и шуморо ворид кунед" data-translate-placeholder="Email-и шуморо ворид кунед">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" data-translate="Мавзӯъ">Мавзӯъ</label>
+                            <input type="text" id="subject" placeholder="Мавзӯъи паём" data-translate-placeholder="Мавзӯъи паём">
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-translate="Паём">Паём</label>
+                            <textarea id="message" placeholder="Маълумоти иловагӣ..." data-translate-placeholder="Маълумоти иловагӣ..."></textarea>
+                        </div>
+                        <button type="submit" class="btn" data-translate="Фиристодани паём">Фиристодани паём</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 data-translate="Дар бораи мо">Дар бораи мо</h4>
+                    <div class="footer-about">
+                        <p data-translate='"Дастаи Барномасозон" - гуруҳи ҳамоҳангсози мутахассисони IT, ки ба таҳияи ҳалли диҷиталӣ барои Тоҷикистон машғул аст.'>"Дастаи Барномасозон" - гуруҳи ҳамоҳангсози мутахассисони IT, ки ба таҳияи ҳалли диҷиталӣ барои Тоҷикистон машғул аст.</p>
+                    </div>
+                    <div class="footer-social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 data-translate="Пайвандҳо">Пайвандҳо</h4>
+                    <ul class="footer-links">
+                        <li><a href="./nerusabz.tj.html"><i class="fas fa-chevron-right"></i> <span data-translate="Асосӣ">Асосӣ</span></a></li>
+                        <li><a href="./programming.html"><i class="fas fa-chevron-right"></i> <span data-translate="Даста">Даста</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="Лоиҳаҳо">Лоиҳаҳо</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="Нақшаҳо">Нақшаҳо</span></a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 data-translate="Хидматҳо">Хидматҳо</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="Веб-барномасозӣ">Веб-барномасозӣ</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="Барномаҳои Mobile">Барномаҳои Mobile</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="Дизайни UX/UI">Дизайни UX/UI</span></a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="AI ва Малумот">AI ва Малумот</span></a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 data-translate="Охиртарин хабарҳо">Охиртарин хабарҳо</h4>
+                    <p data-translate="Барои гирифтани охиртарин хабарҳо ва навгониҳо бо мо боқӣ монанд:">Барои гирифтани охиртарин хабарҳо ва навгониҳо бо мо боқӣ монанд:</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" placeholder="Почтаи электронӣ" data-translate-placeholder="Почтаи электронӣ">
+                            <button type="submit" class="btn" style="margin-top: 10px; width: 100%; padding: 10px;" data-translate="Обуна шудан">Обуна шудан</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-translate="© 2023 'Дастаи Барномасозон'. Ҳама ҳуқуқҳо ҳифз шудаанд.">© 2023 "Дастаи Барномасозон". Ҳама ҳуқуқҳо ҳифз шудаанд.</p>
+                <p data-translate="Таҳиягар: Дастаи IT-инноватсияҳо">Таҳиягар: Дастаи IT-инноватсияҳо</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language data for translation
+        const translations = {
+            tg: {
+                // Header
+                "Дастаи Барномасозон": "Дастаи Барномасозон",
+                "Барномасозон": "Барномасозон",
+                "Асосӣ": "Асосӣ",
+                "Даста": "Даста",
+                "Лоиҳаҳо": "Лоиҳаҳо",
+                "Нақшаҳо": "Нақшаҳо",
+                "Тамос": "Тамос",
+
+                // Hero
+                "Дастаи Барномасозони Профессионалӣ": "Дастаи Барномасозони Профессионалӣ",
+                "Мо ҳалли инноватсионии диҷиталиро барои мушкилоти мураккаби иқтисодӣ ва иҷтимоӣ пешниҳод мекунем": "Мо ҳалли инноватсионии диҷиталиро барои мушкилоти мураккаби иқтисодӣ ва иҷтимоӣ пешниҳод мекунем",
+                "Лоиҳаҳои Мо": "Лоиҳаҳои Мо",
+                "Тамос": "Тамос",
+                "Лоиҳаҳои иҷрошуда": "Лоиҳаҳои иҷрошуда",
+                "Корфармоён": "Корфармоён",
+                "Қаноатмандии муштариён": "Қаноатмандии муштариён",
+
+                // Team
+                "Дастаи Мо": "Дастаи Мо",
+                "Маҳорати баланд ва таҷрибаи зиёд дар соҳаи барномасозӣ": "Маҳорати баланд ва таҷрибаи зиёд дар соҳаи барномасозӣ",
+                "Фарход Ҷумъаев": "Фарход Ҷумъаев",
+                "Сарбарномасоз": "Сарбарномасоз",
+                "5 сол таҷриба дар таҳияи веб-барномаҳои мураккаб": "5 сол таҷриба дар таҳияи веб-барномаҳои мураккаб",
+                "Зебо Раҳимова": "Зебо Раҳимова",
+                "Дизайнери UX/UI": "Дизайнери UX/UI",
+                "Таҳияи интерфейсҳои зебо ва корбарифрендӣ барои барномаҳо": "Таҳияи интерфейсҳои зебо ва корбарифрендӣ барои барномаҳо",
+                "Алишер Саидов": "Алишер Саидов",
+                "Мутахассиси Backend": "Мутахассиси Backend",
+                "Таҳияи логикаи серверӣ ва системаҳои пурқувва": "Таҳияи логикаи серверӣ ва системаҳои пурқувва",
+
+                // Projects
+                "Лоиҳаҳои Мо": "Лоиҳаҳои Мо",
+                "Маҳсулоти диҷиталии таҳияшудаи мо барои корфармоён": "Маҳсулоти диҷиталии таҳияшудаи мо барои корфармоён",
+                "Веб-барномаҳо": "Веб-барномаҳо",
+                "Барномаҳои Mobile": "Барномаҳои Mobile",
+                "AI ва Малумот": "AI ва Малумот",
+                "Системаи идоракунии CRM": "Системаи идоракунии CRM",
+                "Системаи идоракунии муносибатҳо бо муштариён барои ширкати калон": "Системаи идоракунии муносибатҳо бо муштариён барои ширкати калон",
+                "12.07.2023": "12.07.2023",
+                "3 барномасоз": "3 барномасоз",
+                "Мағозаи онлайн": "Мағозаи онлайн",
+                "Мағозаи онлайн бо системаи пешниҳоди маҳсулот бо истифода аз AI": "Мағозаи онлайн бо системаи пешниҳоди маҳсулот бо истифода аз AI",
+                "28.05.2023": "28.05.2023",
+                "2 барномасоз": "2 барномасоз",
+                "Барномаи таҳсили онлайн": "Барномаи таҳсили онлайн",
+                "Барномаи таҳсили онлайн барои кӯдакон бо воситаи бозиҳои интерактивӣ": "Барномаи таҳсили онлайн барои кӯдакон бо воситаи бозиҳои интерактивӣ",
+                "15.04.2023": "15.04.2023",
+                "4 барномасоз": "4 барномасоз",
+                "Системаи пешгӯии фурӯш": "Системаи пешгӯии фурӯш",
+                "Модели AI барои пешгӯии фурӯши маҳсулот дар асоси маълумоти таърихӣ": "Модели AI барои пешгӯии фурӯши маҳсулот дар асоси маълумоти таърихӣ",
+                "10.03.2023": "10.03.2023",
+
+                // Future Plans
+                "Нақшаҳои Оянда": "Нақшаҳои Оянда",
+                "Лоиҳаҳои ояндаи мо ва руҳияи рушди даста": "Лоиҳаҳои ояндаи мо ва руҳияи рушди даста",
+                "2024 - Қисми 1": "2024 - Қисми 1",
+                "Курсҳои омӯзиши барномасозӣ": "Курсҳои омӯзиши барномасозӣ",
+                "Оғози барномаи омӯзиши барномасозӣ барои ҷавонони тоҷик бо мақсади тайёр кардани мутахассисони нав": "Оғози барномаи омӯзиши барномасозӣ барои ҷавонони тоҷик бо мақсади тайёр кардани мутахассисони нав",
+                "2024 - Қисми 2": "2024 - Қисми 2",
+                "Интишори китоби дарсӣ": "Интишори китоби дарсӣ",
+                "Таҳия ва интишори китоби дарсии 'Барномасозӣ бо Python' ба забони тоҷикӣ": "Таҳия ва интишори китоби дарсии 'Барномасозӣ бо Python' ба забони тоҷикӣ",
+                "Лабораторияи AI": "Лабораторияи AI",
+                "Таъсиси лабораторияи таҳқиқотии зеҳни сунъӣ барои таҳияи ҳалли инноватсионӣ": "Таъсиси лабораторияи таҳқиқотии зеҳни сунъӣ барои таҳияи ҳалли инноватсионӣ",
+                "Дастгоҳи миллии IT": "Дастгоҳи миллии IT",
+                "Таҳияи дастгоҳи миллии IT барои рушди соҳаи технологияҳо дар Тоҷикистон": "Таҳияи дастгоҳи миллии IT барои рушди соҳаи технологияҳо дар Тоҷикистон",
+
+                // Contact
+                "Тамос бо Мо": "Тамос бо Мо",
+                "Агар шумо лоиҳа ё идеяи ҷолибе доред, бо мо тамос гиред": "Агар шумо лоиҳа ё идеяи ҷолибе доред, бо мо тамос гиред",
+                "Суроғаи мо": "Суроғаи мо",
+                "734025, Душанбе, кӯчаи Шерали Ҷӯраев 5": "734025, Душанбе, кӯчаи Шерали Ҷӯраев 5",
+                "Телефон": "Телефон",
+                "Почтаи электронӣ": "Почтаи электронӣ",
+                "Ному насаб": "Ному насаб",
+                "Номи шуморо ворид кунед": "Номи шуморо ворид кунед",
+                "Мавзӯъ": "Мавзӯъ",
+                "Мавзӯъи паём": "Мавзӯъи паём",
+                "Паём": "Паём",
+                "Маълумоти иловагӣ...": "Маълумоти иловагӣ...",
+                "Фиристодани паём": "Фиристодани паём",
+
+                // Footer
+                "Дар бораи мо": "Дар бораи мо",
+                "\"Дастаи Барномасозон\" - гуруҳи ҳамоҳангсози мутахассисони IT, ки ба таҳияи ҳалли диҷиталӣ барои Тоҷикистон машғул аст.": "\"Дастаи Барномасозон\" - гуруҳи ҳамоҳангсози мутахассисони IT, ки ба таҳияи ҳалли диҷиталӣ барои Тоҷикистон машғул аст.",
+                "Пайвандҳо": "Пайвандҳо",
+                "Хидматҳо": "Хидматҳо",
+                "Веб-барномасозӣ": "Веб-барномасозӣ",
+                "Дизайни UX/UI": "Дизайни UX/UI",
+                "Охиртарин хабарҳо": "Охиртарин хабарҳо",
+                "Барои гирифтани охиртарин хабарҳо ва навгониҳо бо мо боқӣ монанд:": "Барои гирифтани охиртарин хабарҳо ва навгониҳо бо мо боқӣ монанд:",
+                "Почтаи электронӣ": "Почтаи электронӣ",
+                "Обуна шудан": "Обуна шудан",
+                "© 2023 'Дастаи Барномасозон'. Ҳама ҳуқуқҳо ҳифз шудаанд.": "© 2023 'Дастаи Барномасозон'. Ҳама ҳуқуқҳо ҳифз шудаанд.",
+                "Таҳиягар: Дастаи IT-инноватсияҳо": "Таҳиягар: Дастаи IT-инноватсияҳо"
+            },
+            ru: {
+                // Header
+                "Дастаи Барномасозон": "Команда Разработчиков",
+                "Барномасозон": "Разработчиков",
+                "Асосӣ": "Главная",
+                "Даста": "Команда",
+                "Лоиҳаҳо": "Проекты",
+                "Нақшаҳо": "Планы",
+                "Тамос": "Контакты",
+
+                // Hero
+                "Дастаи Барномасозони Профессионалӣ": "Профессиональная Команда Разработчиков",
+                "Мо ҳалли инноватсионии диҷиталиро барои мушкилоти мураккаби иқтисодӣ ва иҷтимоӣ пешниҳод мекунем": "Мы предлагаем инновационные цифровые решения для сложных экономических и социальных проблем",
+                "Лоиҳаҳои Мо": "Наши Проекты",
+                "Тамос": "Контакты",
+                "Лоиҳаҳои иҷрошуда": "Завершенные проекты",
+                "Корфармоён": "Клиенты",
+                "Қаноатмандии муштариён": "Удовлетворенность клиентов",
+
+                // Team
+                "Дастаи Мо": "Наша Команда",
+                "Маҳорати баланд ва таҷрибаи зиёд дар соҳаи барномасозӣ": "Высокий профессионализм и большой опыт в области разработки ПО",
+                "Фарход Ҷумъаев": "Фарход Джумаев",
+                "Сарбарномасоз": "Ведущий разработчик",
+                "5 сол таҷриба дар таҳияи веб-барномаҳои мураккаб": "5 лет опыта в разработке сложных веб-приложений",
+                "Зебо Раҳимова": "Зебо Рахимова",
+                "Дизайнери UX/UI": "Дизайнер UX/UI",
+                "Таҳияи интерфейсҳои зебо ва корбарифрендӣ барои барномаҳо": "Создание красивых и удобных интерфейсов для приложений",
+                "Алишер Саидов": "Алишер Саидов",
+                "Мутахассиси Backend": "Backend-разработчик",
+                "Таҳияи логикаи серверӣ ва системаҳои пурқувва": "Разработка серверной логики и мощных систем",
+
+                // Projects
+                "Лоиҳаҳои Мо": "Наши Проекты",
+                "Маҳсулоти диҷиталии таҳияшудаи мо барои корфармоён": "Цифровые продукты, разработанные для наших клиентов",
+                "Веб-барномаҳо": "Веб-приложения",
+                "Барномаҳои Mobile": "Мобильные приложения",
+                "AI ва Малумот": "ИИ и Данные",
+                "Системаи идоракунии CRM": "CRM система управления",
+                "Системаи идоракунии муносибатҳо бо муштариён барои ширкати калон": "Система управления взаимоотношениями с клиентами для крупной компании",
+                "12.07.2023": "12.07.2023",
+                "3 барномасоз": "3 разработчика",
+                "Мағозаи онлайн": "Онлайн магазин",
+                "Мағозаи онлайн бо системаи пешниҳоди маҳсулот бо истифода аз AI": "Онлайн магазин с системой рекомендаций продуктов на основе ИИ",
+                "28.05.2023": "28.05.2023",
+                "2 барномасоз": "2 разработчика",
+                "Барномаи таҳсили онлайн": "Обучающее приложение",
+                "Барномаи таҳсили онлайн барои кӯдакон бо воситаи бозиҳои интерактивӣ": "Обучающее приложение для детей с интерактивными играми",
+                "15.04.2023": "15.04.2023",
+                "4 барномасоз": "4 разработчика",
+                "Системаи пешгӯии фурӯш": "Система прогнозирования продаж",
+                "Модели AI барои пешгӯии фурӯши маҳсулот дар асоси маълумоти таърихӣ": "Модель ИИ для прогнозирования продаж продуктов на основе исторических данных",
+                "10.03.2023": "10.03.2023",
+
+                // Future Plans
+                "Нақшаҳои Оянда": "Планы на Будущее",
+                "Лоиҳаҳои ояндаи мо ва руҳияи рушди даста": "Наши будущие проекты и стратегия развития команды",
+                "2024 - Қисми 1": "2024 - Часть 1",
+                "Курсҳои омӯзиши барномасозӣ": "Курсы по программированию",
+                "Оғози барномаи омӯзиши барномасозӣ барои ҷавонони тоҷик бо мақсади тайёр кардани мутахассисони нав": "Запуск программы обучения программированию для таджикской молодежи с целью подготовки новых специалистов",
+                "2024 - Қисми 2": "2024 - Часть 2",
+                "Интишори китоби дарсӣ": "Издание учебника",
+                "Таҳия ва интишори китоби дарсии 'Барномасозӣ бо Python' ба забони тоҷикӣ": "Разработка и издание учебника 'Программирование на Python' на таджикском языке",
+                "Лабораторияи AI": "Лаборатория ИИ",
+                "Таъсиси лабораторияи таҳқиқотии зеҳни сунъӣ барои таҳияи ҳалли инноватсионӣ": "Создание исследовательской лаборатории искусственного интеллекта для разработки инновационных решений",
+                "Дастгоҳи миллии IT": "Национальная IT платформа",
+                "Таҳияи дастгоҳи миллии IT барои рушди соҳаи технологияҳо дар Тоҷикистон": "Разработка национальной IT платформы для развития технологической отрасли в Таджикистане",
+
+                // Contact
+                "Тамос бо Мо": "Свяжитесь с Нами",
+                "Агар шумо лоиҳа ё идеяи ҷолибе доред, бо мо тамос гиред": "Если у вас есть проект или интересная идея, свяжитесь с нами",
+                "Суроғаи мо": "Наш адрес",
+                "734025, Душанбе, кӯчаи Шерали Ҷӯраев 5": "734025, Душанбе, ул. Шерали Джураева 5",
+                "Телефон": "Телефон",
+                "Почтаи электронӣ": "Электронная почта",
+                "Ному насаб": "Имя и фамилия",
+                "Номи шуморо ворид кунед": "Введите ваше имя",
+                "Мавзӯъ": "Тема",
+                "Мавзӯъи паём": "Тема сообщения",
+                "Паём": "Сообщение",
+                "Маълумоти иловагӣ...": "Дополнительная информация...",
+                "Фиристодани паём": "Отправить сообщение",
+
+                // Footer
+                "Дар бораи мо": "О Нас",
+                "\"Дастаи Барномасозон\" - гуруҳи ҳамоҳангсози мутахассисони IT, ки ба таҳияи ҳалли диҷиталӣ барои Тоҷикистон машғул аст.": "\"Команда Разработчиков\" - слаженная группа IT-специалистов, занимающаяся разработкой цифровых решений для Таджикистана",
+                "Пайвандҳо": "Ссылки",
+                "Хидматҳо": "Услуги",
+                "Веб-барномасозӣ": "Веб-разработка",
+                "Дизайни UX/UI": "Дизайн UX/UI",
+                "Охиртарин хабарҳо": "Последние новости",
+                "Барои гирифтани охиртарин хабарҳо ва навгониҳо бо мо боқӣ монанд:": "Оставайтесь на связи, чтобы получать последние новости и обновления:",
+                "Почтаи электронӣ": "Электронная почта",
+                "Обуна шудан": "Подписаться",
+                "© 2023 'Дастаи Барномасозон'. Ҳама ҳуқуқҳо ҳифз шудаанд.": "© 2023 'Команда Разработчиков'. Все права защищены.",
+                "Таҳиягар: Дастаи IT-инноватсияҳо": "Разработчик: Команда IT-инноваций"
+            },
+            en: {
+                // Header
+                "Дастаи Барномасозон": "Developer Team",
+                "Барномасозон": "Developers",
+                "Асосӣ": "Home",
+                "Даста": "Team",
+                "Лоиҳаҳо": "Projects",
+                "Нақшаҳо": "Plans",
+                "Тамос": "Contact",
+
+                // Hero
+                "Дастаи Барномасозони Профессионалӣ": "Professional Developer Team",
+                "Мо ҳалли инноватсионии диҷиталиро барои мушкилоти мураккаби иқтисодӣ ва иҷтимоӣ пешниҳод мекунем": "We provide innovative digital solutions for complex economic and social problems",
+                "Лоиҳаҳои Мо": "Our Projects",
+                "Тамос": "Contact",
+                "Лоиҳаҳои иҷрошуда": "Completed projects",
+                "Корфармоён": "Clients",
+                "Қаноатмандии муштариён": "Client satisfaction",
+
+                // Team
+                "Дастаи Мо": "Our Team",
+                "Маҳорати баланд ва таҷрибаи зиёд дар соҳаи барномасозӣ": "High skills and extensive experience in software development",
+                "Фарход Ҷумъаев": "Farhod Jumaev",
+                "Сарбарномасоз": "Lead Developer",
+                "5 сол таҷриба дар таҳияи веб-барномаҳои мураккаб": "5 years experience in developing complex web applications",
+                "Зебо Раҳимова": "Zebo Rahimova",
+                "Дизайнери UX/UI": "UX/UI Designer",
+                "Таҳияи интерфейсҳои зебо ва корбарифрендӣ барои барномаҳо": "Creating beautiful and user-friendly interfaces for applications",
+                "Алишер Саидов": "Alisher Saidov",
+                "Мутахассиси Backend": "Backend Specialist",
+                "Таҳияи логикаи серверӣ ва системаҳои пурқувва": "Developing server logic and powerful systems",
+
+                // Projects
+                "Лоиҳаҳои Мо": "Our Projects",
+                "Маҳсулоти диҷиталии таҳияшудаи мо барои корфармоён": "Digital products developed for our clients",
+                "Веб-барномаҳо": "Web Applications",
+                "Барномаҳои Mobile": "Mobile Applications",
+                "AI ва Малумот": "AI & Data",
+                "Системаи идоракунии CRM": "CRM Management System",
+                "Системаи идоракунии муносибатҳо бо муштариён барои ширкати калон": "Customer relationship management system for a large company",
+                "12.07.2023": "07/12/2023",
+                "3 барномасоз": "3 developers",
+                "Мағозаи онлайн": "Online Store",
+                "Мағозаи онлайн бо системаи пешниҳоди маҳсулот бо истифода аз AI": "Online store with AI-powered product recommendation system",
+                "28.05.2023": "05/28/2023",
+                "2 барномасоз": "2 developers",
+                "Барномаи таҳсили онлайн": "Online Learning App",
+                "Барномаи таҳсили онлайн барои кӯдакон бо воситаи бозиҳои интерактивӣ": "Online learning app for children with interactive games",
+                "15.04.2023": "04/15/2023",
+                "4 барномасоз": "4 developers",
+                "Системаи пешгӯии фурӯш": "Sales Forecasting System",
+                "Модели AI барои пешгӯии фурӯши маҳсулот дар асоси маълумоти таърихӣ": "AI model for product sales forecasting based on historical data",
+                "10.03.2023": "03/10/2023",
+
+                // Future Plans
+                "Нақшаҳои Оянда": "Future Plans",
+                "Лоиҳаҳои ояндаи мо ва руҳияи рушди даста": "Our future projects and team development strategy",
+                "2024 - Қисми 1": "2024 - Part 1",
+                "Курсҳои омӯзиши барномасозӣ": "Programming Courses",
+                "Оғози барномаи омӯзиши барномасозӣ барои ҷавонони тоҷик бо мақсади тайёр кардани мутахассисони нав": "Launch of a programming training program for Tajik youth to prepare new specialists",
+                "2024 - Қисми 2": "2024 - Part 2",
+                "Интишори китоби дарсӣ": "Textbook Publication",
+                "Таҳия ва интишори китоби дарсии 'Барномасозӣ бо Python' ба забони тоҷикӣ": "Development and publication of 'Programming with Python' textbook in Tajik language",
+                "Лабораторияи AI": "AI Laboratory",
+                "Таъсиси лабораторияи таҳқиқотии зеҳни сунъӣ барои таҳияи ҳалли инноватсионӣ": "Establishment of an artificial intelligence research lab for developing innovative solutions",
+                "Дастгоҳи миллии IT": "National IT Platform",
+                "Таҳияи дастгоҳи миллии IT барои рушди соҳаи технологияҳо дар Тоҷикистон": "Development of a national IT platform for technology sector growth in Tajikistan",
+
+                // Contact
+                "Тамос бо Мо": "Contact Us",
+                "Агар шумо лоиҳа ё идеяи ҷолибе доред, бо мо тамос гиред": "If you have a project or interesting idea, contact us",
+                "Суроғаи мо": "Our Address",
+                "734025, Душанбе, кӯчаи Шерали Ҷӯраев 5": "734025, Dushanbe, Sherali Juraev str. 5",
+                "Телефон": "Phone",
+                "Почтаи электронӣ": "Email",
+                "Ному насаб": "Full Name",
+                "Номи шуморо ворид кунед": "Enter your name",
+                "Мавзӯъ": "Subject",
+                "Мавзӯъи паём": "Message subject",
+                "Паём": "Message",
+                "Маълумоти иловагӣ...": "Additional information...",
+                "Фиристодани паём": "Send Message",
+
+                // Footer
+                "Дар бораи мо": "About Us",
+                "\"Дастаи Барномасозон\" - гуруҳи ҳамоҳангсози мутахассисони IT, ки ба таҳияи ҳалли диҷиталӣ барои Тоҷикистон машғул аст.": "\"Developer Team\" - a cohesive group of IT specialists engaged in developing digital solutions for Tajikistan",
+                "Пайвандҳо": "Links",
+                "Хидматҳо": "Services",
+                "Веб-барномасозӣ": "Web Development",
+                "Дизайни UX/UI": "UX/UI Design",
+                "Охиртарин хабарҳо": "Latest News",
+                "Барои гирифтани охиртарин хабарҳо ва навгониҳо бо мо боқӣ монанд:": "Stay tuned for the latest news and updates:",
+                "Почтаи электронӣ": "Email",
+                "Обуна шудан": "Subscribe",
+                "© 2023 'Дастаи Барномасозон'. Ҳама ҳуқуқҳо ҳифз шудаанд.": "© 2023 'Developer Team'. All rights reserved.",
+                "Таҳиягар: Дастаи IT-инноватсияҳо": "Developer: IT Innovations Team"
+            }
+        };
+
+        // Language Switching Functionality
+        function switchLanguage(lang) {
+            // Update all translatable elements
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'OPTION') {
+                        el.value = translations[lang][key];
+                    } else {
+                        el.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            // Update placeholder texts
+            document.querySelectorAll('[data-translate-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-translate-placeholder');
+                if (translations[lang] && translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+
+            // Update active language button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Store selected language in localStorage
+            localStorage.setItem('selectedLanguage', lang);
+        }
+
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check for saved language or use Tajik as default
+            const savedLang = localStorage.getItem('selectedLanguage') || 'tg';
+            switchLanguage(savedLang);
+
+            // Add click event to language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    switchLanguage(this.dataset.lang);
+                });
+            });
+
+            // Mobile Navigation
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            mobileToggle.addEventListener('click', () => {
+                mobileToggle.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+            
+            // Header scroll effect
+            const header = document.getElementById('header');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        mobileToggle.classList.remove('active');
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Projects tabs functionality
+            const projectsTabBtns = document.querySelectorAll('.projects-tab-btn');
+            const projectsTabContents = document.querySelectorAll('.projects-tab-content');
+            
+            projectsTabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabId = btn.getAttribute('data-tab');
+                    
+                    // Remove active class from all buttons and contents
+                    projectsTabBtns.forEach(btn => btn.classList.remove('active'));
+                    projectsTabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding content
+                    btn.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Animation effects
+            const animatedElements = document.querySelectorAll('.team-member, .project-card, .timeline-content');
+            
+            animatedElements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'opacity 0.8s, transform 0.8s';
+                
+                setTimeout(() => {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, 200 + (index * 100));
+            });
+        });
+    </script>
+</body>
+</html>
